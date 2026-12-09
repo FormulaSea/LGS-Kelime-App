@@ -11,87 +11,102 @@ final AppState app = AppState();
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   app.init();
-  runApp(const KelimeAviApp());
+  runApp(KelimeAviApp());
 }
 
-class KelimeAviApp extends StatelessWidget {
+class KelimeAviApp extends StatefulWidget {
   const KelimeAviApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Söz Kutusu',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
-      home: const Shell(),
-    );
-  }
+  State<KelimeAviApp> createState() => _KelimeAviAppState();
 }
 
-class Shell extends StatefulWidget {
-  const Shell({super.key});
+class _KelimeAviAppState extends State<KelimeAviApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
 
   @override
-  State<Shell> createState() => _ShellState();
-}
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
-class _ShellState extends State<Shell> {
-  int tab = 0;
+  @override
+  void didChangePlatformBrightness() => setState(() {});
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: app,
       builder: (context, _) {
-        if (app.loadError != null) {
-          return Scaffold(
-            body: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text('İçerik yüklenemedi.\n${app.loadError}',
-                    textAlign: TextAlign.center, style: T.sans(14, color: C.sl)),
-              ),
-            ),
-          );
-        }
-        if (!app.loaded) {
-          return Scaffold(
-            body: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('Söz Kutusu', style: T.display(30)),
-                  const SizedBox(height: 10),
-                  Text('Sözlük hazırlanıyor', style: T.sans(13.5, color: C.muted)),
-                  const SizedBox(height: 18),
-                  const SizedBox(
-                    width: 120,
-                    child: LinearProgressIndicator(
-                        color: C.crimson, backgroundColor: C.line, minHeight: 3),
-                  ),
-                ],
-              ),
-            ),
-          );
-        }
-        return Scaffold(
-          body: SafeArea(
-            bottom: false,
-            child: IndexedStack(
-              index: tab,
-              children: [
-                TodayScreen(onOpenDictionary: () => setState(() => tab = 1)),
-                DictionaryScreen(),
-                ParentScreen(),
-              ],
-            ),
-          ),
-          bottomNavigationBar: _TabBar(
-            index: tab,
-            onChanged: (i) => setState(() => tab = i),
-          ),
+        final system =
+            WidgetsBinding.instance.platformDispatcher.platformBrightness;
+        final dark = app.themeMode == 'dark' ||
+            (app.themeMode == 'system' && system == Brightness.dark);
+        C.apply(dark: dark, accent: app.accent);
+        return MaterialApp(
+          title: 'Söz Kutusu',
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(),
+          home: Shell(),
         );
       },
+    );
+  }
+}
+
+class Shell extends StatelessWidget {
+  const Shell({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (app.loadError != null) {
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text('İçerik yüklenemedi.\n${app.loadError}',
+                textAlign: TextAlign.center, style: T.sans(14, color: C.sl)),
+          ),
+        ),
+      );
+    }
+    if (!app.loaded) {
+      return Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Söz Kutusu', style: T.display(30)),
+              SizedBox(height: 10),
+              Text('Sözlük hazırlanıyor', style: T.sans(13.5, color: C.muted)),
+              SizedBox(height: 18),
+              SizedBox(
+                width: 120,
+                child: LinearProgressIndicator(
+                    color: C.crimson, backgroundColor: C.line, minHeight: 3),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: IndexedStack(
+          index: app.tab,
+          children: [
+            TodayScreen(onOpenDictionary: () => app.setTab(1)),
+            DictionaryScreen(),
+            ParentScreen(),
+          ],
+        ),
+      ),
+      bottomNavigationBar: _TabBar(index: app.tab, onChanged: app.setTab),
     );
   }
 }
@@ -110,7 +125,7 @@ class _TabBar extends StatelessWidget {
       Icons.bar_chart_rounded
     ];
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
           color: C.bg, border: Border(top: BorderSide(color: C.line))),
       child: SafeArea(
         top: false,
@@ -132,7 +147,7 @@ class _TabBar extends StatelessWidget {
                         children: [
                           Icon(icons[i],
                               size: 22, color: i == index ? C.crimson : C.sl),
-                          const SizedBox(height: 4),
+                          SizedBox(height: 4),
                           ExcludeSemantics(
                             child: Text(labels[i],
                                 style: T.sans(11.5,

@@ -79,9 +79,9 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: C.bg,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(14))),
-      builder: (_) => const _AddSheet(),
+      builder: (_) => _AddSheet(),
     );
     if (added != null && mounted) {
       search.text = added;
@@ -99,7 +99,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+          padding: EdgeInsets.fromLTRB(16, 20, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -114,7 +114,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                       child: Container(
                         height: 44,
                         alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        padding: EdgeInsets.symmetric(horizontal: 14),
                         decoration: BoxDecoration(
                             color: C.crimsonSoft,
                             borderRadius: BorderRadius.circular(8)),
@@ -126,7 +126,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               TextField(
                 controller: search,
                 onChanged: (_) => setState(_refilter),
@@ -138,10 +138,10 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                   floatingLabelStyle: T.sans(13, color: C.crimson),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               Segmented<ItemType?>(
-                values: const [null, ItemType.kelime, ItemType.deyim, ItemType.ata],
-                labels: const ['Hepsi', 'Sözcük', 'Deyim', 'Atasözü'],
+                values: [null, ItemType.kelime, ItemType.deyim, ItemType.ata],
+                labels: ['Hepsi', 'Sözcük', 'Deyim', 'Atasözü'],
                 selected: (type == ItemType.essesli || type == ItemType.yabanci)
                     ? null
                     : type,
@@ -150,19 +150,19 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                   _refilter();
                 }),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                   search.text.isEmpty
                       ? '${trNum(list.length)} madde'
                       : '${trNum(app.repo.items.length)} madde içinde ${trNum(list.length)} sonuç',
                   style: T.sans(12, color: C.muted)),
-              const SizedBox(height: 4),
+              SizedBox(height: 4),
             ],
           ),
         ),
         Expanded(
           child: ListView.builder(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            padding: EdgeInsets.fromLTRB(16, 4, 16, 24),
             itemCount: list.length,
             itemBuilder: (context, i) {
               final it = list[i];
@@ -227,9 +227,9 @@ class _Row extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 52),
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: const BoxDecoration(
+          constraints: BoxConstraints(minHeight: 52),
+          padding: EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(
               border: Border(bottom: BorderSide(color: C.line))),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,7 +243,7 @@ class _Row extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: T.serif(15.5, w: FontWeight.w600, h: 1.3)),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   Text(box == null ? _tagOf(item) : '$box / 5 kutu',
                       style: T.sans(12, color: box == null ? C.muted : C.warn)),
                 ],
@@ -282,10 +282,10 @@ class _OpenEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     final senses = item.tdk;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: 8),
       child: Sheet(
         topColor: C.violet,
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
+        padding: EdgeInsets.fromLTRB(18, 14, 18, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -301,9 +301,9 @@ class _OpenEntry extends StatelessWidget {
                     Expanded(
                         child: Text(item.text,
                             style: T.serif(20, w: FontWeight.w600, h: 1.25))),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Padding(
-                      padding: const EdgeInsets.only(top: 6),
+                      padding: EdgeInsets.only(top: 6),
                       child: Text(
                           box == null ? _tagOf(item) : '${_tagOf(item)}  ·  $box / 5 kutu',
                           style: T.sans(12, color: C.muted)),
@@ -312,28 +312,28 @@ class _OpenEntry extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             if (senses == null || senses.isEmpty)
               Text(item.lazy ? 'Yükleniyor' : item.meaning,
                   style: T.serif(15.5, h: 1.5))
             else ...[
               if (item.tier <= 3 && item.meaning.isNotEmpty) ...[
                 Text(item.meaning, style: T.serif(15.5, h: 1.5)),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Text('TDK Güncel Türkçe Sözlük',
                     style: T.sans(12, color: C.muted, w: FontWeight.w500)),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
               ],
               for (var i = 0; i < senses.length && i < 8; i++)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
+                  padding: EdgeInsets.only(bottom: 8),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
                         width: 22,
                         child: Padding(
-                          padding: const EdgeInsets.only(top: 3),
+                          padding: EdgeInsets.only(top: 3),
                           child: Text('${i + 1}',
                               style: T.mono(12,
                                   color: C.violet, w: FontWeight.w600)),
@@ -364,19 +364,19 @@ class _OpenEntry extends StatelessWidget {
                 Text('ve ${senses.length - 8} anlam daha',
                     style: T.sans(12, color: C.muted)),
             ],
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   border: Border(top: BorderSide(color: C.line))),
               child: Row(
                 children: [
                   if (onTdk != null)
                     QuietLink('TDK\'da aç', onTap: onTdk)
                   else
-                    const SizedBox(height: 40),
+                    SizedBox(height: 40),
                   if (onDelete != null)
                     QuietLink('Sil', onTap: onDelete, color: C.bad),
-                  const Spacer(),
+                  Spacer(),
                   if (due != null)
                     Text('sonraki tekrar: $due',
                         style: T.sans(12, color: C.muted)),
@@ -438,18 +438,18 @@ class _AddSheetState extends State<_AddSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text('Yeni madde', style: T.display(22)),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           Text(
               'Öğretmenin verdiği ya da sınavda çıkan kelimeleri ekle. Eklediklerin derslerde en öne alınır.',
               style: T.sans(13, color: C.sl)),
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           Segmented<ItemType>(
-            values: const [ItemType.kelime, ItemType.deyim, ItemType.ata],
-            labels: const ['Sözcük', 'Deyim', 'Atasözü'],
+            values: [ItemType.kelime, ItemType.deyim, ItemType.ata],
+            labels: ['Sözcük', 'Deyim', 'Atasözü'],
             selected: type,
             onChanged: (v) => setState(() => type = v),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           TextField(
             controller: text,
             autofocus: true,
@@ -458,7 +458,7 @@ class _AddSheetState extends State<_AddSheet> {
                 labelText: 'Kelime, deyim ya da atasözü',
                 labelStyle: T.sans(13, color: C.muted)),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           TextField(
             controller: meaning,
             style: T.sans(15),
@@ -468,10 +468,10 @@ class _AddSheetState extends State<_AddSheet> {
                 labelText: 'Anlamı', labelStyle: T.sans(13, color: C.muted)),
           ),
           if (error != null) ...[
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Text(error!, style: T.sans(12.5, color: C.bad)),
           ],
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           PrimaryButton(saving ? 'Ekleniyor' : 'Ekle', onTap: saving ? null : _save),
         ],
       ),

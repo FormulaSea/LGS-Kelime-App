@@ -1,11 +1,10 @@
-Söz Kutusu v0.1.1 (eski adıyla Kelime Avı)
+Söz Kutusu v0.2.0
 
-- Düzeltme: cümlede boşluk sorularında boşluk artık her zaman görünür bir kutu; satır sonuna gelince kaybolmuyor
-- Düzeltme: "Hangi anlamda?" sorularında sorulan sözcük renkli zemin ve alt çizgiyle işaretli
-- Düzeltme: tırnak ya da tire ile başlayan sözcüklerde cevabın cümlede açık kalması
-- Yeni ad: Söz Kutusu
-- Yeni uygulama ikonu
+- Ses efektleri: doğru, yanlış, eşleşme ve ders sonu. Veli > Ayarlar'dan kapatılır.
+- Tema: sistem, açık ya da koyu; beş vurgu rengi (kırmızı, pembe, mavi, mor, turkuaz).
+- Kendiliğinden güncelleme: uygulama açılışta GitHub'daki son sürüme bakar, yenisi varsa "İndir ve kur" bandı çıkar. Repo özel olduğu için Veli > Güncelleme'ye bir kez erişim anahtarı girmek gerekir.
+- Sürüm APK'sında yazı tiplerinin inmesi için internet izni eklendi.
 
-Kurulum: APK dosyasını Android telefona indirip aç. Önceki sürümün üstüne kurulur, ilerleme korunur.
+ÖNEMLİ, bu sürüme özel: imza anahtarı değişti, o yüzden bu APK eskisinin üstüne kurulmaz. Önce Veli > "Yedek al" ile ilerlemeyi kopyala, eski uygulamayı kaldır, bunu kur, sonra "Yedek yükle" ile geri getir. Sonraki sürümler doğrudan üstüne kurulacak.
 
-Bu sürümde ses efektleri ve karanlık mod yok. APK, mağaza için değil deneme için imzalandı.
+APK, mağaza için değil deneme için imzalandı.

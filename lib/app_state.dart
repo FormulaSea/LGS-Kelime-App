@@ -2,12 +2,16 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:open_filex/open_filex.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models.dart';
 import 'repository.dart';
 import 'session.dart';
+import 'sfx.dart';
 import 'text.dart';
+import 'updater.dart';
 
 const String _progressKey = 'lgs_kelime_v1';
 const String _settingsKey = 'lgs_kelime_settings';
@@ -23,6 +27,21 @@ class AppState extends ChangeNotifier {
   String name = '';
   DateTime examDate = defaultExamDate;
   bool loaded = false;
+
+  // Görünüm ve ses
+  String themeMode = 'system'; // system, light, dark
+  String accent = 'crimson';
+  bool sound = true;
+  int tab = 0;
+
+  // Güncelleme
+  String version = '';
+  String updateToken = '';
+  UpdateInfo? update;
+  UpdateStatus? updateStatus;
+  bool checkingUpdate = false;
+  double? downloadProgress;
+  String? updateMessage;
   String? loadError;
   SharedPreferences? _prefs;
 
@@ -45,10 +64,21 @@ class AppState extends ChangeNotifier {
           name = (j['name'] as String?) ?? '';
           final ed = j['exam'] as String?;
           if (ed != null) examDate = DateTime.tryParse(ed) ?? defaultExamDate;
+          themeMode = (j['theme'] as String?) ?? 'system';
+          accent = (j['accent'] as String?) ?? 'crimson';
+          sound = (j['sound'] as bool?) ?? true;
+          updateToken = (j['token'] as String?) ?? '';
         } catch (_) {}
       }
+      Sfx.enabled = sound;
+      // Tema ayarı hemen uygulansın; içerik yüklenirken de doğru renkler görünür.
+      notifyListeners();
+      try {
+        version = (await PackageInfo.fromPlatform()).version;
+      } catch (_) {}
       await repo.load(progress.custom);
       loaded = true;
+      checkUpdate(silent: true);
     } catch (e) {
       loadError = e.toString();
     }
@@ -66,7 +96,61 @@ class AppState extends ChangeNotifier {
           'size': lessonSize,
           'name': name,
           'exam': examDate.toIso8601String().substring(0, 10),
+          'theme': themeMode,
+          'accent': accent,
+          'sound': sound,
+          'token': updateToken,
         }));
+    Sfx.enabled = sound;
+    notifyListeners();
+  }
+
+  void setTab(int i) {
+    tab = i;
+    notifyListeners();
+  }
+
+  /// GitHub'daki son sürüme bakar. [silent] açılıştaki sessiz denetimdir.
+  Future<void> checkUpdate({bool silent = false}) async {
+    if (checkingUpdate || version.isEmpty) return;
+    checkingUpdate = true;
+    if (!silent) {
+      updateMessage = null;
+      notifyListeners();
+    }
+    final r = await checkForUpdate(version, updateToken);
+    checkingUpdate = false;
+    updateStatus = r.status;
+    update = r.info;
+    if (!silent || r.status == UpdateStatus.available) notifyListeners();
+  }
+
+  /// Yeni sürümü indirir ve Android'in kurulum ekranını açar.
+  Future<void> installUpdate() async {
+    final info = update;
+    if (info == null || downloadProgress != null) return;
+    downloadProgress = 0;
+    updateMessage = null;
+    notifyListeners();
+    try {
+      var last = 0.0;
+      final path = await downloadUpdate(info, updateToken, (p) {
+        if (p - last >= 0.02 || p >= 1) {
+          last = p;
+          downloadProgress = p;
+          notifyListeners();
+        }
+      });
+      downloadProgress = null;
+      final res = await OpenFilex.open(path,
+          type: 'application/vnd.android.package-archive');
+      updateMessage = res.type == ResultType.done
+          ? 'Kurulum ekranı açıldı.'
+          : 'Kurulum açılamadı: ${res.message}';
+    } catch (e) {
+      downloadProgress = null;
+      updateMessage = 'İndirilemedi. Bağlantıyı ve anahtarı kontrol et.';
+    }
     notifyListeners();
   }
 

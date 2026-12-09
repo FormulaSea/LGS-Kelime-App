@@ -19,6 +19,14 @@ Testler: `flutter test`
 
 Her push'ta GitHub Actions analiz ve testleri çalıştırır, bir debug APK üretir (Actions > son çalışma > Artifacts).
 
+## Güncelleme, imza ve Play Store
+
+Play Store'a çıkana kadar uygulama kendini GitHub sürümlerinden günceller (`lib/updater.dart`): açılışta son sürüme bakar, yenisi varsa Bugün ekranında "İndir ve kur" bandı çıkar.
+
+- Repo özel olduğu için uygulamanın sürümleri görebilmesi gerekir. Veli > Güncelleme > "Anahtar gir" alanına bu repo için salt okunur (Contents: Read-only) bir fine-grained erişim anahtarı yapıştırılır. Anahtar yalnızca cihazda saklanır, yedeğe girmez.
+- APK'lar `android-signing/sideload.keystore` ile imzalanır; ayrıntı o klasördeki README'de.
+- Play Store sürümünde bu güncelleme kodu ve `REQUEST_INSTALL_PACKAGES` izni kaldırılmalı; mağaza kendi dışından güncellenen uygulamaları kabul etmez.
+
 ## İçerik
 
 | Katman | Kaynak | Madde |
@@ -40,6 +48,7 @@ TDK verisi `github.com/anezih/guncel-turkce-sozluk-kindle-kobo-stardict` döküm
 - **Ders:** `lib/session.dart`. Önce vadesi gelen tekrarlar (dersin en çok %60'ı), sonra katman sırasıyla yeni maddeler.
 - **Tekrar:** beş kutu; doğru bilinen madde 1, 3, 7, 14, 30 gün sonra geri gelir, yanlış bilinen ertesi gün.
 - **Soru tipleri:** anlamı bul, sözcüğü bul, deyimde boşluk, TDK örnek cümlesinde boşluk, hangi anlamda?, TDK'ya göre anlam, harf diz, eşleştir. Kutu yükseldikçe bağlam soruları öne çıkar.
+- **Ayarlar:** Veli sekmesinde tema (sistem, açık, koyu), vurgu rengi, ses efektleri, ders boyu, ad ve LGS tarihi.
 - **İlerleme:** `shared_preferences` içinde JSON. Biçim web sürümüyle aynı; Veli sekmesindeki "Yedek al / Yedek yükle" ile iki sürüm arasında taşınır.
 
 ## Klasörler
@@ -52,7 +61,9 @@ lib/
   session.dart       ders kurucu, soru üretici, sonuç işleme
   models.dart        veri sınıfları
   text.dart          Türkçe metin yardımcıları
-  theme.dart         renkler ve yazı stilleri (General Academic, vurgu Crimson)
+  theme.dart         açık/koyu palet, vurgu renkleri, yazı stilleri
+  sfx.dart           ses efektleri
+  updater.dart       GitHub sürümlerinden güncelleme
   widgets.dart       ortak bileşenler
   screens/           Bugün, ders, ders sonu, Sözlük, Veli
 ```

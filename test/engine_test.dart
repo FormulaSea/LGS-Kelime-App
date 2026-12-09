@@ -6,6 +6,7 @@ import 'package:kelime_avi/models.dart';
 import 'package:kelime_avi/repository.dart';
 import 'package:kelime_avi/session.dart';
 import 'package:kelime_avi/text.dart';
+import 'package:kelime_avi/updater.dart';
 
 void main() {
   test('Türkçe küçük harf ve anahtar', () {
@@ -18,6 +19,13 @@ void main() {
     expect(Repository.letterOf('Şeker'), 's2');
     expect(Repository.letterOf('ılık'), 'i2');
     expect(Repository.letterOf('İnce'), 'i');
+  });
+
+  test('sürüm karşılaştırma', () {
+    expect(compareVersions('v0.2.0', '0.1.1'), greaterThan(0));
+    expect(compareVersions('v0.1.10', '0.1.9'), greaterThan(0));
+    expect(compareVersions('v0.2.0', '0.2.0+3'), 0);
+    expect(compareVersions('v0.1.1', '0.2.0'), lessThan(0));
   });
 
   group('içerik ve ders', () {

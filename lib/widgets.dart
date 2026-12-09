@@ -6,8 +6,8 @@ import 'theme.dart';
 class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback? onTap;
-  final Color color;
-  const PrimaryButton(this.label, {super.key, this.onTap, this.color = C.crimson});
+  final Color? color;
+  const PrimaryButton(this.label, {super.key, this.onTap, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +22,12 @@ class PrimaryButton extends StatelessWidget {
           height: 46,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: enabled ? color : C.surface2,
+            color: enabled ? (color ?? C.crimson) : C.surface2,
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(label,
               style: T.sans(14,
-                  w: FontWeight.w600, color: enabled ? Colors.white : C.muted)),
+                  w: FontWeight.w600, color: enabled ? C.onTone : C.muted)),
         ),
       ),
     );
@@ -38,8 +38,8 @@ class PrimaryButton extends StatelessWidget {
 class GhostButton extends StatelessWidget {
   final String label;
   final VoidCallback? onTap;
-  final Color color;
-  const GhostButton(this.label, {super.key, this.onTap, this.color = C.ink});
+  final Color? color;
+  const GhostButton(this.label, {super.key, this.onTap, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +51,7 @@ class GhostButton extends StatelessWidget {
         child: Container(
           height: 44,
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
             border: Border.all(color: C.line2),
             borderRadius: BorderRadius.circular(8),
@@ -67,8 +67,8 @@ class GhostButton extends StatelessWidget {
 class QuietLink extends StatelessWidget {
   final String label;
   final VoidCallback? onTap;
-  final Color color;
-  const QuietLink(this.label, {super.key, this.onTap, this.color = C.sl});
+  final Color? color;
+  const QuietLink(this.label, {super.key, this.onTap, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -78,8 +78,8 @@ class QuietLink extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-          child: Text(label, style: T.sans(12.5, color: color)),
+          padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+          child: Text(label, style: T.sans(12.5, color: color ?? C.sl)),
         ),
       ),
     );
@@ -89,13 +89,14 @@ class QuietLink extends StatelessWidget {
 /// Renkli küçük etiket ("HANGİ ANLAMDA?").
 class Kicker extends StatelessWidget {
   final String text;
-  final Tone tone;
-  const Kicker(this.text, {super.key, this.tone = toneCrimson});
+  final Tone? tone;
+  const Kicker(this.text, {super.key, this.tone});
 
   @override
   Widget build(BuildContext context) {
+    final tone = this.tone ?? toneCrimson;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
           color: tone.soft, borderRadius: BorderRadius.circular(4)),
       child: Text(text,
@@ -114,9 +115,9 @@ class SectionHead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(top: 12),
+      padding: EdgeInsets.only(top: 12),
       decoration:
-          const BoxDecoration(border: Border(top: BorderSide(color: C.ink))),
+          BoxDecoration(border: Border(top: BorderSide(color: C.ink))),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
@@ -144,7 +145,7 @@ class StatRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
           border: Border(
               top: BorderSide(color: C.line), bottom: BorderSide(color: C.line))),
       child: IntrinsicHeight(
@@ -157,12 +158,12 @@ class StatRow extends StatelessWidget {
                   decoration: BoxDecoration(
                       border: i == 0
                           ? null
-                          : const Border(left: BorderSide(color: C.line))),
+                          : Border(left: BorderSide(color: C.line))),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(cells[i].value, style: T.display(26, color: cells[i].color)),
-                      const SizedBox(height: 2),
+                      SizedBox(height: 2),
                       Text(cells[i].label, style: T.sans(12, color: C.muted)),
                     ],
                   ),
@@ -215,19 +216,19 @@ class Segmented<V> extends StatelessWidget {
   final List<String> labels;
   final V selected;
   final ValueChanged<V> onChanged;
-  final Color color;
+  final Color? color;
   const Segmented(
       {super.key,
       required this.values,
       required this.labels,
       required this.selected,
       required this.onChanged,
-      this.color = C.crimson});
+      this.color});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(2),
+      padding: EdgeInsets.all(2),
       decoration: BoxDecoration(
           color: C.surface2, borderRadius: BorderRadius.circular(10)),
       child: Row(
@@ -244,7 +245,7 @@ class Segmented<V> extends StatelessWidget {
                     height: 40,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: values[i] == selected ? color : Colors.transparent,
+                      color: values[i] == selected ? (color ?? C.crimson) : Colors.transparent,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(labels[i],
@@ -252,7 +253,7 @@ class Segmented<V> extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: T.sans(13,
                             w: FontWeight.w500,
-                            color: values[i] == selected ? Colors.white : C.sl)),
+                            color: values[i] == selected ? C.onTone : C.sl)),
                   ),
                 ),
               ),
@@ -267,9 +268,9 @@ void toast(BuildContext context, String msg) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
-      content: Text(msg, style: T.sans(13.5, color: Colors.white)),
+      content: Text(msg, style: T.sans(13.5, color: C.bg)),
       backgroundColor: C.ink,
       behavior: SnackBarBehavior.floating,
-      duration: const Duration(milliseconds: 1800),
+      duration: Duration(milliseconds: 1800),
     ));
 }

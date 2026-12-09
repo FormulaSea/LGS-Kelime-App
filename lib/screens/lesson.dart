@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../main.dart';
 import '../models.dart';
 import '../session.dart';
+import '../sfx.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'done.dart';
@@ -72,8 +73,10 @@ class _LessonScreenState extends State<LessonScreen> {
     }
     if (ok) {
       HapticFeedback.lightImpact();
+      Sfx.play('ok');
     } else {
       HapticFeedback.heavyImpact();
+      Sfx.play('no');
     }
     setState(() {
       checked = true;
@@ -86,17 +89,19 @@ class _LessonScreenState extends State<LessonScreen> {
     if (sel == null || matchDone.contains(right.id)) return;
     if (sel.id == right.id) {
       HapticFeedback.selectionClick();
+      Sfx.play('tick');
       setState(() {
         matchDone.add(right.id);
         matchSel = null;
       });
     } else {
       HapticFeedback.heavyImpact();
+      Sfx.play('no');
       setState(() {
         matchWrong.add(sel.id);
         shakeId = right.id;
       });
-      Future.delayed(const Duration(milliseconds: 350), () {
+      Future.delayed(Duration(milliseconds: 350), () {
         if (mounted) setState(() => shakeId = null);
       });
     }
@@ -134,7 +139,7 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget build(BuildContext context) {
     final q = s.current;
     if (q == null) {
-      return const Scaffold(
+      return Scaffold(
           body: Center(child: CircularProgressIndicator(color: C.crimson)));
     }
     final tone = toneFor(q.kind);
@@ -148,13 +153,13 @@ class _LessonScreenState extends State<LessonScreen> {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(4, 8, 16, 0),
+                padding: EdgeInsets.fromLTRB(4, 8, 16, 0),
                 child: Row(
                   children: [
                     IconButton(
                       onPressed: _quit,
                       tooltip: 'Dersi kapat',
-                      icon: const Icon(Icons.close, color: C.sl, size: 22),
+                      icon: Icon(Icons.close, color: C.sl, size: 22),
                     ),
                     Expanded(
                       child: ClipRRect(
@@ -167,14 +172,14 @@ class _LessonScreenState extends State<LessonScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: 12),
                     Text('${s.i + 1} / ${s.queue.length}', style: T.mono(12)),
                   ],
                 ),
               ),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                  padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
                   child: q.kind == QKind.esle
                       ? _matchBody(q, tone)
                       : q.kind == QKind.harf
@@ -194,7 +199,7 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Widget _meta(Question q) {
     final it = q.item;
-    if (it == null) return const SizedBox.shrink();
+    if (it == null) return SizedBox.shrink();
     final st = app.progress.items[it.id];
     final parts = <String>[
       typeLabel[it.type]!,
@@ -210,7 +215,7 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _head(Question q, Tone tone) => Row(
         children: [
           Kicker(kickerFor(q.kind), tone: tone),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           Expanded(
               child: Align(alignment: Alignment.centerRight, child: _meta(q))),
         ],
@@ -230,12 +235,12 @@ class _LessonScreenState extends State<LessonScreen> {
           alignment: PlaceholderAlignment.baseline,
           baseline: TextBaseline.alphabetic,
           child: Container(
-            constraints: const BoxConstraints(minWidth: 72),
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            constraints: BoxConstraints(minWidth: 72),
+            margin: EdgeInsets.symmetric(horizontal: 4),
+            padding: EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
               color: tone.soft,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(4)),
               border: Border(bottom: BorderSide(color: tone.color, width: 2)),
             ),
             child: Text(filled ?? '\u00A0',
@@ -250,7 +255,7 @@ class _LessonScreenState extends State<LessonScreen> {
           alignment: PlaceholderAlignment.baseline,
           baseline: TextBaseline.alphabetic,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 3),
+            padding: EdgeInsets.symmetric(horizontal: 3),
             decoration: BoxDecoration(
               color: tone.soft,
               border: Border(bottom: BorderSide(color: tone.color, width: 2)),
@@ -279,21 +284,21 @@ class _LessonScreenState extends State<LessonScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _head(q, tone),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               _stem(q, tone),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               Text(q.ask, style: T.sans(13.5, color: C.sl)),
               if (q.hint != null && q.hint!.isNotEmpty) ...[
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 Text('İpucu: ${q.hint}', style: T.sans(12.5, color: C.muted)),
               ],
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: 16),
         for (var i = 0; i < q.options.length; i++)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: EdgeInsets.only(bottom: 8),
             child: _Option(
               letter: 'ABCD'[i % 4],
               text: q.options[i],
@@ -322,17 +327,17 @@ class _LessonScreenState extends State<LessonScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _head(q, tone),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               _stem(q, tone),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               Text(q.ask, style: T.sans(13.5, color: C.sl)),
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: 16),
         Container(
-          constraints: const BoxConstraints(minHeight: 64),
-          padding: const EdgeInsets.all(10),
+          constraints: BoxConstraints(minHeight: 64),
+          padding: EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: C.surface2,
             borderRadius: BorderRadius.circular(10),
@@ -350,7 +355,7 @@ class _LessonScreenState extends State<LessonScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: 16),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -368,7 +373,7 @@ class _LessonScreenState extends State<LessonScreen> {
               ),
           ],
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         Align(
           alignment: Alignment.centerLeft,
           child: QuietLink('Son harfi geri al',
@@ -390,9 +395,9 @@ class _LessonScreenState extends State<LessonScreen> {
       final shake = !left && shakeId == it.id;
       final border = done ? C.ok : (sel ? tone.color : (shake ? C.bad : C.line2));
       final bg = done ? C.okSoft : (sel ? tone.color : (shake ? C.badSoft : C.paper));
-      final fg = done ? C.ok : (sel ? Colors.white : C.ink);
+      final fg = done ? C.ok : (sel ? C.onTone : C.ink);
       return Padding(
-        padding: const EdgeInsets.only(bottom: 8),
+        padding: EdgeInsets.only(bottom: 8),
         child: Semantics(
           button: true,
           selected: sel,
@@ -410,7 +415,7 @@ class _LessonScreenState extends State<LessonScreen> {
             child: Container(
               height: 84,
               alignment: Alignment.centerLeft,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: EdgeInsets.symmetric(horizontal: 12),
               decoration: BoxDecoration(
                 color: bg,
                 border: Border.all(color: border),
@@ -434,20 +439,20 @@ class _LessonScreenState extends State<LessonScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Kicker(kickerFor(q.kind), tone: tone),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         Text('Maddeyi anlamıyla eşleştir', style: T.display(22)),
-        const SizedBox(height: 6),
+        SizedBox(height: 6),
         Text(
             '${matchDone.length} / ${q.matchLeft.length} eşleşti  ·  önce soldan seç, sonra sağdaki anlamına dokun',
             style: T.sans(12, color: C.muted)),
-        const SizedBox(height: 16),
+        SizedBox(height: 16),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
                 child: Column(
                     children: [for (final it in q.matchLeft) cell(it, true)])),
-            const SizedBox(width: 8),
+            SizedBox(width: 8),
             Expanded(
                 child: Column(
                     children: [for (final it in q.matchRight) cell(it, false)])),
@@ -463,7 +468,7 @@ class _LessonScreenState extends State<LessonScreen> {
     if (q.kind == QKind.esle) {
       final all = matchDone.length == q.matchLeft.length;
       return Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: PrimaryButton(all ? 'Devam et' : 'Hepsi eşleşince devam',
             color: tone.color, onTap: all ? () => _matchContinue(q) : null),
       );
@@ -472,7 +477,7 @@ class _LessonScreenState extends State<LessonScreen> {
       final ready =
           q.kind == QKind.harf ? built.length == q.word.length : picked != null;
       return Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: PrimaryButton('Kontrol et',
             color: tone.color, onTap: ready ? _check : null),
       );
@@ -480,8 +485,8 @@ class _LessonScreenState extends State<LessonScreen> {
     final it = q.item!;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-      decoration: const BoxDecoration(
+      padding: EdgeInsets.fromLTRB(16, 18, 16, 16),
+      decoration: BoxDecoration(
         color: C.paper,
         border: Border(top: BorderSide(color: C.line)),
         borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
@@ -504,16 +509,16 @@ class _LessonScreenState extends State<LessonScreen> {
                 decoration: BoxDecoration(
                     color: wasRight ? C.ok : C.bad, shape: BoxShape.circle),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Text(wasRight ? 'Doğru' : 'Bu sefer olmadı', style: T.display(20)),
             ],
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Text.rich(
             TextSpan(children: [
               TextSpan(
                   text: it.text,
-                  style: const TextStyle(fontWeight: FontWeight.w600)),
+                  style: TextStyle(fontWeight: FontWeight.w600)),
               TextSpan(text: ': ${it.shownMeaning}'),
             ]),
             style: T.sans(13.5),
@@ -521,11 +526,11 @@ class _LessonScreenState extends State<LessonScreen> {
             overflow: TextOverflow.ellipsis,
           ),
           if (!wasRight) ...[
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Text('Yarın tekrar sorulacak  ·  bu derste bir kez daha gelecek',
                 style: T.sans(12, color: C.muted)),
           ],
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           PrimaryButton('Devam et', color: tone.color, onTap: _next),
         ],
       ),
@@ -556,7 +561,7 @@ class _Option extends StatelessWidget {
       case _Opt.selected:
         border = tone.color;
         bg = tone.color;
-        fg = Colors.white;
+        fg = C.onTone;
         break;
       case _Opt.right:
         border = C.ok;
@@ -582,8 +587,8 @@ class _Option extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 52),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          constraints: BoxConstraints(minHeight: 52),
+          padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
             color: bg,
             border: Border.all(color: border),
@@ -595,10 +600,10 @@ class _Option extends StatelessWidget {
                   style: T.mono(12,
                       w: FontWeight.w600,
                       color: note != null ? noteColor : fg)),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(child: Text(text, style: T.serif(16, color: fg, h: 1.35))),
               if (note != null) ...[
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 Text(note,
                     style: T.sans(12, w: FontWeight.w600, color: noteColor)),
               ],

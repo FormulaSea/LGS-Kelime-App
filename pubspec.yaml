@@ -1,7 +1,7 @@
 name: kelime_avi
 description: LGS Türkçe sözcük, deyim ve atasözü çalışma uygulaması.
 publish_to: 'none'
-version: 0.1.1+2
+version: 0.2.0+3
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -12,6 +12,11 @@ dependencies:
   shared_preferences: ^2.2.0
   google_fonts: ^6.1.0
   url_launcher: ^6.2.0
+  audioplayers: any
+  http: any
+  path_provider: any
+  package_info_plus: any
+  open_filex: any
 
 dev_dependencies:
   flutter_test:
@@ -31,3 +36,4 @@ flutter:
   assets:
     - assets/data/
     - assets/tdk/
+    - assets/sfx/

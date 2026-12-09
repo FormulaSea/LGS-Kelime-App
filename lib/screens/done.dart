@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../main.dart';
 import '../session.dart';
+import '../sfx.dart';
 import '../text.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -17,6 +18,12 @@ class DoneScreen extends StatefulWidget {
 
 class _DoneScreenState extends State<DoneScreen> {
   bool starting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Sfx.play('win');
+  }
 
   Future<void> _again() async {
     if (starting) return;
@@ -45,7 +52,7 @@ class _DoneScreenState extends State<DoneScreen> {
             : 'Bitti, yarın daha iyi olur';
     final name = app.name.isEmpty ? '' : ', ${app.name}';
     final today = app.today;
-    const tones = [C.crimson, C.blue, C.violet, C.teal, C.amber, C.crimson, C.blue];
+    final tones = [C.crimson, C.blue, C.violet, C.teal, C.amber, C.crimson, C.blue];
 
     return Scaffold(
       body: SafeArea(
@@ -53,10 +60,10 @@ class _DoneScreenState extends State<DoneScreen> {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+                padding: EdgeInsets.fromLTRB(16, 24, 16, 16),
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(18),
+                    padding: EdgeInsets.all(18),
                     decoration: BoxDecoration(
                         color: C.crimsonSoft,
                         borderRadius: BorderRadius.circular(16)),
@@ -66,9 +73,9 @@ class _DoneScreenState extends State<DoneScreen> {
                         Text('DERS TAMAM',
                             style: T.mono(11, color: C.crimson, w: FontWeight.w600)
                                 .copyWith(letterSpacing: 0.6)),
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8),
                         Text('$title$name', style: T.display(28)),
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8),
                         Text(
                             '${sum.itemCount} maddeden ${sum.firstTry} tanesini ilk seferde bildin. '
                             'Serin ${sum.streak} gün.'
@@ -77,22 +84,22 @@ class _DoneScreenState extends State<DoneScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   StatRow([
                     StatCell('+${sum.xp}', 'XP', C.amber),
                     StatCell('%$acc', 'doğruluk', C.teal),
                     StatCell('${sum.minutes} dk', 'süre', C.blue),
                   ]),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   Row(
                     children: [
-                      const Icon(Icons.local_fire_department_outlined,
+                      Icon(Icons.local_fire_department_outlined,
                           color: C.crimson, size: 28),
-                      const SizedBox(width: 14),
+                      SizedBox(width: 14),
                       for (var k = 6; k >= 0; k--)
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 3),
+                            padding: EdgeInsets.symmetric(horizontal: 3),
                             child: Column(
                               children: [
                                 Container(
@@ -104,7 +111,7 @@ class _DoneScreenState extends State<DoneScreen> {
                                     borderRadius: BorderRadius.circular(2),
                                   ),
                                 ),
-                                const SizedBox(height: 4),
+                                SizedBox(height: 4),
                                 Text(
                                     dayShort[DateTime.now()
                                             .subtract(Duration(days: k))
@@ -117,14 +124,14 @@ class _DoneScreenState extends State<DoneScreen> {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   if (sum.wrong.isNotEmpty) ...[
-                    const SectionHead('Tekrar bakılacaklar'),
-                    const SizedBox(height: 6),
+                    SectionHead('Tekrar bakılacaklar'),
+                    SizedBox(height: 6),
                     for (final it in sum.wrong)
                       Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: const BoxDecoration(
+                        padding: EdgeInsets.symmetric(vertical: 12),
+                        decoration: BoxDecoration(
                             border: Border(bottom: BorderSide(color: C.line))),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +144,7 @@ class _DoneScreenState extends State<DoneScreen> {
                                 Text('yarın tekrar', style: T.sans(12, color: C.bad)),
                               ],
                             ),
-                            const SizedBox(height: 2),
+                            SizedBox(height: 2),
                             Text(it.shownMeaning,
                                 style: T.sans(13.5, color: C.sl),
                                 maxLines: 3,
@@ -145,7 +152,7 @@ class _DoneScreenState extends State<DoneScreen> {
                           ],
                         ),
                       ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                   ],
                   Text(
                       'Yarın seni ${sum.dueTomorrow} tekrar bekliyor  ·  doğru bildiklerin aralıklarla geri gelir',
@@ -154,7 +161,7 @@ class _DoneScreenState extends State<DoneScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

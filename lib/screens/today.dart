@@ -16,7 +16,7 @@ class _Area {
   const _Area(this.mode, this.label, this.letter, this.tone);
 }
 
-const List<_Area> _areas = [
+List<_Area> get _areas => [
   _Area('kitap', 'Ders kitabı listesi', 'K', toneCrimson),
   _Area('lgs', 'LGS\'de sorulanlar ve eklenenler', 'L', toneAmber),
   _Area('kelime', 'Sözcükler', 'S', toneTeal),
@@ -78,7 +78,7 @@ class _TodayScreenState extends State<TodayScreen> {
     }
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+      padding: EdgeInsets.fromLTRB(16, 20, 16, 24),
       children: [
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -88,7 +88,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(trDate(DateTime.now()), style: T.sans(12, color: C.muted)),
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4),
                   Text(
                       app.name.isEmpty ? 'Hoş geldin' : 'Hoş geldin, ${app.name}',
                       style: T.display(28)),
@@ -96,15 +96,15 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 7),
               decoration: BoxDecoration(
                   color: C.crimsonSoft, borderRadius: BorderRadius.circular(999)),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.local_fire_department_outlined,
+                  Icon(Icons.local_fire_department_outlined,
                       size: 16, color: C.crimson),
-                  const SizedBox(width: 6),
+                  SizedBox(width: 6),
                   Text('${p.streak} gün',
                       style: T.mono(12, color: C.crimson, w: FontWeight.w600)),
                 ],
@@ -112,7 +112,11 @@ class _TodayScreenState extends State<TodayScreen> {
             ),
           ],
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: 24),
+        if (app.update != null) ...[
+          _UpdateBanner(),
+          SizedBox(height: 16),
+        ],
         _NextUp(
           title: doneToday ? 'Bugünkü ders tamam' : 'Bugünün dersi',
           why: why,
@@ -123,16 +127,16 @@ class _TodayScreenState extends State<TodayScreen> {
           onStart: starting ? null : () => _start('karma'),
           onOther: widget.onOpenDictionary,
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: 24),
         StatRow([
           StatCell(trNum(app.learned), 'öğrenildi', C.crimson),
           StatCell(trNum(due), 'bugün tekrar', C.blue),
           StatCell('%${recent.accuracy}', 'doğruluk', C.teal),
         ]),
-        const SizedBox(height: 24),
+        SizedBox(height: 24),
         SectionHead('Alanlar',
             trailing: weeks > 0 ? 'LGS\'ye $weeks hafta' : null),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         for (final a in _areas)
           _AreaRow(
             area: a,
@@ -164,8 +168,8 @@ class _AreaRow extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          decoration: const BoxDecoration(
+          constraints: BoxConstraints(minHeight: 48),
+          decoration: BoxDecoration(
               border: Border(bottom: BorderSide(color: C.line))),
           child: Row(
             children: [
@@ -180,7 +184,7 @@ class _AreaRow extends StatelessWidget {
                       style: T.mono(12, color: area.tone.color, w: FontWeight.w600)),
                 ),
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: 10),
               Expanded(child: Text(area.label, style: T.sans(13.5))),
               Text('${trNum(learned)} / ${trNum(total)}', style: T.mono(12)),
             ],
@@ -237,25 +241,25 @@ class _NextUp extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            _blob(const Color(0xD9B4233C), 180, left: -50, top: -60),
-            _blob(const Color(0xD9FF7EB3), 170, right: -40, top: -30),
-            _blob(const Color(0xD96EA8FF), 170, left: 60, bottom: -80),
-            _blob(const Color(0xD94FD1A5), 150, right: -30, bottom: -70),
+            _blob(Color(0xD9B4233C), 180, left: -50, top: -60),
+            _blob(Color(0xD9FF7EB3), 170, right: -40, top: -30),
+            _blob(Color(0xD96EA8FF), 170, left: 60, bottom: -80),
+            _blob(Color(0xD94FD1A5), 150, right: -30, bottom: -70),
             Container(
-              color: const Color.fromRGBO(255, 255, 255, 0.62),
-              padding: const EdgeInsets.all(20),
+              color: C.veil,
+              padding: EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Align(
+                  Align(
                       alignment: Alignment.centerLeft, child: Kicker('SIRADAKİ')),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
                   Text(title, style: T.display(26)),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
                   Text(why, style: T.sans(13.5, color: C.sl)),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
                   Text(meta, style: T.sans(12, color: C.muted)),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   PrimaryButton(button, onTap: onStart),
                   Center(
                       child: QuietLink('Sözlükte bir kelimeye bak', onTap: onOther)),
@@ -264,6 +268,49 @@ class _NextUp extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Yeni sürüm çıktığında Bugün ekranının üstünde görünür.
+class _UpdateBanner extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final info = app.update!;
+    final p = app.downloadProgress;
+    return Container(
+      padding: EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: toneBlue.soft,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('Yeni sürüm hazır: ${info.tag}',
+              style: T.sans(13.5, w: FontWeight.w600)),
+          SizedBox(height: 2),
+          Text(
+              p != null
+                  ? 'İndiriliyor: %${(p * 100).round()}'
+                  : (app.updateMessage ??
+                      'İndirince Android kurulum ekranı açılır. İlerlemen korunur.'),
+              style: T.sans(12.5, color: C.sl)),
+          SizedBox(height: 10),
+          if (p != null)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(2),
+              child: LinearProgressIndicator(
+                  value: p,
+                  minHeight: 4,
+                  color: toneBlue.color,
+                  backgroundColor: C.line),
+            )
+          else
+            PrimaryButton('İndir ve kur',
+                color: toneBlue.color, onTap: app.installUpdate),
+        ],
       ),
     );
   }

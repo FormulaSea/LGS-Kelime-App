@@ -36,6 +36,12 @@ jobs:
           flutter test
           flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk "soz-kutusu-${{ steps.v.outputs.tag }}.apk"
+      - name: İmzayı doğrula
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs "soz-kutusu-${{ steps.v.outputs.tag }}.apk" | tee /tmp/certs.txt
+          grep -qi "06b4ff15718f7c754ea3ec383f045ce03f5eab544bb2d4841bb9f76c0a80fc8c" /tmp/certs.txt
       - name: Sürümü yayımla
         if: steps.v.outputs.exists == 'false'
         run: |
