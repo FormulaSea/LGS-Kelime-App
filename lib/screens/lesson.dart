@@ -217,41 +217,54 @@ class _LessonScreenState extends State<LessonScreen> {
       );
 
   Widget _stem(Question q, Tone tone) {
-    final blankText = checked ? (q.reveal ?? q.correct) : (picked ?? '      ');
+    final big = !q.stemIsSentence && q.kind != QKind.bosluk;
+    final base = big
+        ? T.serif(26, w: FontWeight.w600, h: 1.25)
+        : T.serif(q.kind == QKind.bosluk ? 22 : 19, h: 1.6);
+    final filled = checked ? (q.reveal ?? q.correct) : picked;
     final spans = <InlineSpan>[];
     for (final p in q.stem) {
       if (p.blank) {
-        spans.add(TextSpan(
-          text: ' $blankText ',
-          style: TextStyle(
-            color: tone.color,
-            fontWeight: FontWeight.w600,
-            decoration: TextDecoration.underline,
-            decorationColor: tone.color,
-            decorationThickness: 2,
+        // Boşluk her zaman görünür bir kutu: renkli zemin, altında kalın çizgi.
+        spans.add(WidgetSpan(
+          alignment: PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 72),
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              color: tone.soft,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+              border: Border(bottom: BorderSide(color: tone.color, width: 2)),
+            ),
+            child: Text(filled ?? '\u00A0',
+                textAlign: TextAlign.center,
+                style: base.copyWith(
+                    color: tone.color, fontWeight: FontWeight.w600, height: 1.3)),
           ),
         ));
       } else if (p.emph) {
-        spans.add(TextSpan(
-          text: p.text,
-          style: TextStyle(
-            color: tone.color,
-            fontWeight: FontWeight.w600,
-            decoration: TextDecoration.underline,
-            decorationColor: tone.color,
+        // Sorulan sözcük: renkli zemin ve alt çizgi.
+        spans.add(WidgetSpan(
+          alignment: PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            decoration: BoxDecoration(
+              color: tone.soft,
+              border: Border(bottom: BorderSide(color: tone.color, width: 2)),
+            ),
+            child: Text(p.text,
+                style: base.copyWith(
+                    color: tone.color, fontWeight: FontWeight.w600, height: 1.3)),
           ),
         ));
       } else {
         spans.add(TextSpan(text: p.text));
       }
     }
-    final big = !q.stemIsSentence && q.kind != QKind.bosluk;
-    return Text.rich(
-      TextSpan(children: spans),
-      style: big
-          ? T.serif(26, w: FontWeight.w600, h: 1.25)
-          : T.serif(q.kind == QKind.bosluk ? 22 : 19, h: 1.6),
-    );
+    return Text.rich(TextSpan(children: spans), style: base);
   }
 
   // ---- seçenekli sorular ----

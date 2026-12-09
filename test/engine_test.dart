@@ -58,6 +58,19 @@ void main() {
           } else if (q.kind == QKind.harf) {
             expect(q.tiles.join().length, q.word.length);
           } else {
+            final blanks = q.stem.where((p) => p.blank).length;
+            final emphs = q.stem.where((p) => p.emph).toList();
+            if (q.kind == QKind.cumle || q.kind == QKind.bosluk) {
+              expect(blanks, 1, reason: '$mode ${q.kind} ${q.item?.text}');
+              expect(q.reveal, isNotEmpty);
+            }
+            if (q.kind == QKind.hangiAnlam) {
+              expect(emphs.length, 1, reason: '$mode ${q.item?.text}');
+              expect(emphs.single.text.trim(), isNotEmpty);
+            }
+            expect(q.stem.where((p) => !p.blank).every((p) => p.text.isNotEmpty),
+                isTrue,
+                reason: '$mode ${q.kind} ${q.item?.text}');
             expect(q.options.length, greaterThanOrEqualTo(3),
                 reason: '$mode ${q.kind} ${q.item?.text}');
             expect(q.options.contains(q.correct), isTrue,
@@ -67,6 +80,33 @@ void main() {
           }
         }
       }
+    });
+
+    test('her bağlam sorusunda boşluk ya da vurgulu sözcük var', () {
+      final b = SessionBuilder(repo, Progress(), Random(5));
+      var cumle = 0, hangi = 0;
+      for (final it in repo.items.where((i) => i.tdk != null)) {
+        final kinds = b.kindsFor(it).toSet();
+        if (kinds.contains(QKind.cumle)) {
+          final q = b.makeQuestion(it, QKind.cumle, repo.items);
+          if (q.kind == QKind.cumle) {
+            cumle++;
+            expect(q.stem.where((p) => p.blank).length, 1, reason: it.text);
+            expect(q.options.contains(q.correct), isTrue, reason: it.text);
+          }
+        }
+        if (kinds.contains(QKind.hangiAnlam)) {
+          final q = b.makeQuestion(it, QKind.hangiAnlam, repo.items);
+          if (q.kind == QKind.hangiAnlam) {
+            hangi++;
+            final e = q.stem.where((p) => p.emph).toList();
+            expect(e.length, 1, reason: it.text);
+            expect(e.single.text, isNotEmpty, reason: it.text);
+          }
+        }
+      }
+      expect(cumle, greaterThan(100));
+      expect(hangi, greaterThan(20));
     });
 
     test('karma ders ders kitabı maddelerini öne alır', () async {

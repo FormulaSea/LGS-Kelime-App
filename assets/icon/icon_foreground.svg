@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(512 512) scale(0.86) translate(-512 -512)"><!-- kutudan çıkan üç kart: içerik 1024'lük tuvalin orta %60'ında -->
+<g transform="translate(512 512)">
+  <g transform="rotate(-14 -120 60)"><rect x="-205" y="-215" width="170" height="300" rx="26" fill="#6EA8FF"/></g>
+  <g transform="rotate(14 120 60)"><rect x="35" y="-215" width="170" height="300" rx="26" fill="#4FD1A5"/></g>
+  <rect x="-95" y="-275" width="190" height="340" rx="28" fill="#FFFFFF"/>
+  <rect x="-55" y="-225" width="110" height="22" rx="11" fill="#B4233C"/>
+  <rect x="-55" y="-180" width="80" height="16" rx="8" fill="#E7C2CA"/>
+  <rect x="-55" y="-148" width="96" height="16" rx="8" fill="#E7C2CA"/>
+  <path d="M-270 -20 H270 V205 a48 48 0 0 1 -48 48 H-222 a48 48 0 0 1 -48 -48 Z" fill="#FAF9F7"/>
+  <rect x="-300" y="-62" width="600" height="84" rx="30" fill="#FFFFFF"/>
+  <rect x="-70" y="96" width="140" height="56" rx="18" fill="#F6DDE2"/>
+  <rect x="-40" y="116" width="80" height="16" rx="8" fill="#B4233C"/>
+</g></g></svg>

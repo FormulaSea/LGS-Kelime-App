@@ -32,15 +32,14 @@ jobs:
       - name: Derle
         if: steps.v.outputs.exists == 'false'
         run: |
-          flutter create . --project-name kelime_avi --org com.kelimeavi --platforms=android
-          flutter pub get
+          bash tool/prepare_platforms.sh android
           flutter test
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk "kelime-avi-${{ steps.v.outputs.tag }}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "soz-kutusu-${{ steps.v.outputs.tag }}.apk"
       - name: Sürümü yayımla
         if: steps.v.outputs.exists == 'false'
         run: |
-          gh release create "${{ steps.v.outputs.tag }}" "kelime-avi-${{ steps.v.outputs.tag }}.apk" \
+          gh release create "${{ steps.v.outputs.tag }}" "soz-kutusu-${{ steps.v.outputs.tag }}.apk" \
             --target "$GITHUB_SHA" \
-            --title "Kelime Avı ${{ steps.v.outputs.tag }}" \
+            --title "Söz Kutusu ${{ steps.v.outputs.tag }}" \
             --notes-file RELEASE_NOTES.md

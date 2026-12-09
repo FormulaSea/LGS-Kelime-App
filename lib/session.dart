@@ -125,6 +125,7 @@ class _Example {
 final RegExp _ws = RegExp(r'\s+');
 final RegExp _leadWord = RegExp(r"^[0-9A-Za-zçğıöşüâîûÇĞİÖŞÜÂÎÛ'’]+");
 final RegExp _trailPunct = RegExp(r"[^0-9A-Za-zçğıöşüâîûÇĞİÖŞÜÂÎÛ'’]+$");
+final RegExp _leadPunct = RegExp(r"^[^0-9A-Za-zçğıöşüâîûÇĞİÖŞÜÂÎÛ]+");
 final RegExp _punct = RegExp(r'[,.!?;:]');
 final RegExp _onlyLetters = RegExp(r'^[a-zçğıöşüâîû]+$');
 
@@ -279,16 +280,23 @@ class SessionBuilder {
         }
         if (d.length < 2) return makeQuestion(it, QKind.anlam, all);
         final toks = e.sentence.split(_ws);
+        final pre = _leadPunct.stringMatch(e.form.token) ?? '';
+        final body = e.form.token.substring(pre.length);
+        final post = _trailPunct.stringMatch(body) ?? '';
+        final word = body.substring(0, body.length - post.length);
+        final before =
+            '${e.form.index > 0 ? '${toks.sublist(0, e.form.index).join(' ')} ' : ''}$pre';
+        final after =
+            '$post${e.form.index < toks.length - 1 ? ' ${toks.sublist(e.form.index + 1).join(' ')}' : ''}';
+        if (word.isEmpty) return makeQuestion(it, QKind.anlam, all);
         return Question(
           kind: kind,
           item: it,
-          ask: 'Altı çizili sözcük bu cümlede hangi anlamda kullanılmıştır?',
+          ask: 'Renkli, altı çizili sözcük bu cümlede hangi anlamda kullanılmıştır?',
           stem: [
-            if (e.form.index > 0)
-              StemPart('${toks.sublist(0, e.form.index).join(' ')} '),
-            StemPart(e.form.token.replaceAll(_trailPunct, ''), emph: true),
-            StemPart(
-                '${_trailPunct.stringMatch(e.form.token) ?? ''}${e.form.index < toks.length - 1 ? ' ${toks.sublist(e.form.index + 1).join(' ')}' : ''}'),
+            if (before.isNotEmpty) StemPart(before),
+            StemPart(word, emph: true),
+            if (after.isNotEmpty) StemPart(after),
           ],
           stemIsSentence: true,
           options: shuffled([e.meaning, ...d]),
@@ -305,22 +313,28 @@ class SessionBuilder {
             3);
         if (d.length < 3) return makeQuestion(it, QKind.anlam, all);
         final toks = e.sentence.split(_ws);
+        final pre = _leadPunct.stringMatch(e.form.token) ?? '';
+        final body = e.form.token.substring(pre.length);
+        final shownForm = _leadWord.stringMatch(body) ?? '';
+        if (shownForm.isEmpty) return makeQuestion(it, QKind.anlam, all);
+        final before =
+            '${e.form.index > 0 ? '${toks.sublist(0, e.form.index).join(' ')} ' : ''}$pre';
+        final after =
+            '${body.substring(shownForm.length)}${e.form.index < toks.length - 1 ? ' ${toks.sublist(e.form.index + 1).join(' ')}' : ''}';
         return Question(
           kind: kind,
           item: it,
           ask: 'Cümledeki boşluğa hangi sözcük gelir?',
           stem: [
-            if (e.form.index > 0)
-              StemPart('${toks.sublist(0, e.form.index).join(' ')} '),
+            if (before.isNotEmpty) StemPart(before),
             const StemPart('', blank: true),
-            StemPart(
-                '${e.form.token.replaceFirst(_leadWord, '')}${e.form.index < toks.length - 1 ? ' ${toks.sublist(e.form.index + 1).join(' ')}' : ''}'),
+            if (after.isNotEmpty) StemPart(after),
           ],
           stemIsSentence: true,
           hint: e.meaning,
           options: shuffled([it.core, ...d]),
           correct: it.core,
-          reveal: (_leadWord.stringMatch(e.form.token) ?? it.core),
+          reveal: shownForm,
         );
       case QKind.harf:
         final w = norm(it.core).replaceAll(' ', '');

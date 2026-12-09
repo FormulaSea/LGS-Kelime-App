@@ -20,7 +20,7 @@ class KelimeAviApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Kelime Avı',
+      title: 'Söz Kutusu',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       home: const Shell(),
@@ -60,7 +60,7 @@ class _ShellState extends State<Shell> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Kelime Avı', style: T.display(30)),
+                  Text('Söz Kutusu', style: T.display(30)),
                   const SizedBox(height: 10),
                   Text('Sözlük hazırlanıyor', style: T.sans(13.5, color: C.muted)),
                   const SizedBox(height: 18),

@@ -201,7 +201,7 @@ class AppState extends ChangeNotifier {
   String reportText() {
     final r = recent(7);
     final total = repo.items.length;
-    return 'LGS Kelime Avı raporu (${numToYmd(today)})\n'
+    return 'Söz Kutusu raporu (${numToYmd(today)})\n'
         'Öğrenilen: $learned/$total (kalıcı: $mastered)\n'
         'Son 7 gün: ${r.lessons} ders, %${r.accuracy} doğruluk\n'
         'Seri: ${progress.streak} gün (en uzun ${progress.best})\n'

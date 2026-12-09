@@ -1,4 +1,6 @@
-# Kelime Avı
+# Söz Kutusu
+
+Eski adı Kelime Avı. Paket adı `kelime_avi` olarak kaldı.
 
 LGS Türkçe için günlük 10-15 dakikalık sözcük, deyim ve atasözü çalışması. Flutter ile yazıldı; içerik ve ilerleme tamamen cihazda, hesap ve sunucu yok.
 
@@ -7,12 +9,11 @@ LGS Türkçe için günlük 10-15 dakikalık sözcük, deyim ve atasözü çalı
 Platform klasörleri (android, ios, web) repoda yok; ilk seferde üretmek gerekir:
 
 ```bash
-flutter create . --project-name kelime_avi --org com.kelimeavi --platforms=android,ios,web
-flutter pub get
+bash tool/prepare_platforms.sh android,ios,web
 flutter run
 ```
 
-`flutter create .` mevcut `lib/`, `pubspec.yaml` ve `test/` dosyalarına dokunmaz. Üretilen klasörleri sonra repoya ekleyebilirsin.
+Betik `flutter create .` çalıştırır (mevcut `lib/`, `pubspec.yaml` ve `test/` dosyalarına dokunmaz), Android'de uygulama adını "Söz Kutusu" yapar ve `assets/icon/` altındaki ikonu yerleştirir. Üretilen klasörleri sonra repoya ekleyebilirsin.
 
 Testler: `flutter test`
 
