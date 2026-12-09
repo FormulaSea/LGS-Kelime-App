@@ -69,7 +69,7 @@ class _TodayScreenState extends State<TodayScreen> {
 
     String why;
     if (doneToday) {
-      why = 'Bugün ${rec?.c ?? 0} doğru yaptın. İstersen bir ders daha yap, serin güvende.';
+      why = 'Bugün ${rec.c} doğru yaptın. İstersen bir ders daha yap, serin güvende.';
     } else if (due > 0) {
       why = '${due > size ? size : due} tekrar, $newCount yeni madde. '
           'Tekrarlar daha önce gördüklerinden geliyor.';

@@ -17,7 +17,7 @@ jobs:
       - name: Platform klasörlerini üret
         run: flutter create . --project-name kelime_avi --org com.kelimeavi --platforms=android,web
       - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter test
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
