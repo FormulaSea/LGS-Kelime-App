@@ -1,0 +1,128 @@
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kelime_avi/models.dart';
+import 'package:kelime_avi/repository.dart';
+import 'package:kelime_avi/session.dart';
+import 'package:kelime_avi/text.dart';
+
+void main() {
+  test('Türkçe küçük harf ve anahtar', () {
+    expect(trLower('IŞIK İĞNE'), 'ışık iğne');
+    expect(norm('Göz atmak!'), 'göz atmak');
+    expect(coreOf('Bel bağlamak (birine)'), 'Bel bağlamak');
+    expect(coreOf('Aba altından sopa / değnek göstermek'),
+        'Aba altından sopa göstermek');
+    expect(trNum(97738), '97.738');
+    expect(Repository.letterOf('Şeker'), 's2');
+    expect(Repository.letterOf('ılık'), 'i2');
+    expect(Repository.letterOf('İnce'), 'i');
+  });
+
+  group('içerik ve ders', () {
+    late Repository repo;
+
+    setUpAll(() async {
+      repo = Repository((p) => File(p).readAsString());
+      await repo.load([]);
+    });
+
+    test('tüm kaynaklar yüklenir', () {
+      expect(repo.items.length, greaterThan(97000));
+      expect(repo.countMode('kitap'), greaterThan(100));
+      expect(repo.countMode('deyim'), greaterThan(2500));
+      expect(repo.countMode('ata'), greaterThan(1000));
+      expect(repo.byId.length, repo.items.length);
+    });
+
+    test('TDK anlamı harf dosyasından gelir', () async {
+      final it = repo.items.firstWhere((i) => i.lazy && i.text == 'jaguar');
+      await repo.ensureTdk([it]);
+      expect(it.lazy, isFalse);
+      expect(it.tdk, isNotNull);
+      expect(it.meaning, contains('Kedigillerden'));
+    });
+
+    test('ders kurulur, her sorunun doğru cevabı seçeneklerde', () async {
+      for (final mode in ['karma', 'kitap', 'deyim', 'kelime', 'essesli']) {
+        final p = Progress();
+        final s =
+            await SessionBuilder(repo, p, Random(7)).build(mode, 12, today: 100);
+        expect(s.items.length, 12, reason: mode);
+        expect(s.queue.length, greaterThanOrEqualTo(12), reason: mode);
+        for (final q in s.queue) {
+          if (q.kind == QKind.esle) {
+            expect(q.matchLeft.length, 5);
+            expect(q.matchRight.toSet(), q.matchLeft.toSet());
+          } else if (q.kind == QKind.harf) {
+            expect(q.tiles.join().length, q.word.length);
+          } else {
+            expect(q.options.length, greaterThanOrEqualTo(3),
+                reason: '$mode ${q.kind} ${q.item?.text}');
+            expect(q.options.contains(q.correct), isTrue,
+                reason: '$mode ${q.kind} ${q.item?.text}');
+            expect(q.options.toSet().length, q.options.length,
+                reason: '$mode ${q.kind} ${q.item?.text}');
+          }
+        }
+      }
+    });
+
+    test('karma ders ders kitabı maddelerini öne alır', () async {
+      final s = await SessionBuilder(repo, Progress(), Random(3))
+          .build('karma', 12, today: 100);
+      expect(s.items.where((i) => i.tier <= 1).length, greaterThanOrEqualTo(6));
+    });
+
+    test('sonuç ilerlemeye işlenir: kutu, tekrar günü, seri', () async {
+      final p = Progress();
+      final s =
+          await SessionBuilder(repo, p, Random(1)).build('kitap', 12, today: 100);
+      final a = s.items[0], b = s.items[1];
+      s.record(a, true);
+      s.record(b, false);
+      s.record(b, true);
+      final sum = applySession(s, p, repo, today: 100);
+      expect(p.items[a.id]!.b, 1);
+      expect(p.items[a.id]!.d, 101);
+      expect(p.items[b.id]!.b, 0);
+      expect(p.items[b.id]!.d, 101);
+      expect(p.items[b.id]!.w, 1);
+      expect(p.streak, 1);
+      expect(sum.wrong.single.id, b.id);
+      expect(sum.firstTry, 1);
+
+      // ertesi gün: vadesi gelenler derse girer, seri uzar
+      final s2 =
+          await SessionBuilder(repo, p, Random(2)).build('kitap', 12, today: 101);
+      expect(s2.items.contains(a), isTrue);
+      expect(s2.items.contains(b), isTrue);
+      s2.record(a, true);
+      applySession(s2, p, repo, today: 101);
+      expect(p.items[a.id]!.b, 2);
+      expect(p.items[a.id]!.d, 104);
+      expect(p.streak, 2);
+    });
+
+    test('yedek gidip gelir', () {
+      final p = Progress(xp: 40, streak: 3, best: 5, lastDay: 100);
+      p.items['kelime:arpa'] = ItemState(b: 2, d: 104, w: 1, r: 3);
+      p.days['2026-12-09'] = DayRec(s: 1, c: 10, w: 2, x: 120);
+      p.custom.add(['deyim', 'göz atmak', 'kısaca bakmak']);
+      final q = Progress.fromJson(p.toJson());
+      expect(q.items['kelime:arpa']!.d, 104);
+      expect(q.days['2026-12-09']!.x, 120);
+      expect(q.custom.single[1], 'göz atmak');
+      expect(q.streak, 3);
+    });
+
+    test('kelime ekle öne alır', () {
+      final it = repo.addOrPromote(ItemType.deyim, 'Deneme deyimi yapmak', 'sınamak');
+      expect(it, isNotNull);
+      expect(it!.tier, 0);
+      final again = repo.addOrPromote(ItemType.deyim, 'deneme deyimi yapmak', 'x');
+      expect(identical(again, it), isTrue);
+    });
+  });
+}
