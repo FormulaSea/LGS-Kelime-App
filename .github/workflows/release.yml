@@ -1,8 +1,11 @@
 name: Release
 
+# Yeni sürüm: pubspec.yaml'daki version'ı artır, RELEASE_NOTES.md'yi güncelle, main'e gönder.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['RELEASE_NOTES.md']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -11,23 +14,33 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - name: Sürüm numarasını oku
+        id: v
+        run: |
+          V="v$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')"
+          echo "tag=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "$V" >/dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
       - uses: subosito/flutter-action@v2
+        if: steps.v.outputs.exists == 'false'
         with:
           channel: stable
           cache: true
-      - name: Platform klasörlerini üret
-        run: flutter create . --project-name kelime_avi --org com.kelimeavi --platforms=android
-      - run: flutter pub get
-      - run: flutter test
-      - run: flutter build apk --release
-      - name: APK'yı adlandır
-        run: cp build/app/outputs/flutter-apk/app-release.apk "kelime-avi-${GITHUB_REF_NAME}.apk"
-      - name: Sürümü yayımla
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Derle
+        if: steps.v.outputs.exists == 'false'
         run: |
-          gh release create "$GITHUB_REF_NAME" "kelime-avi-${GITHUB_REF_NAME}.apk" \
-            --title "Kelime Avı $GITHUB_REF_NAME" \
+          flutter create . --project-name kelime_avi --org com.kelimeavi --platforms=android
+          flutter pub get
+          flutter test
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk "kelime-avi-${{ steps.v.outputs.tag }}.apk"
+      - name: Sürümü yayımla
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" "kelime-avi-${{ steps.v.outputs.tag }}.apk" \
+            --target "$GITHUB_SHA" \
+            --title "Kelime Avı ${{ steps.v.outputs.tag }}" \
             --notes-file RELEASE_NOTES.md

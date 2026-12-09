@@ -1,4 +1,4 @@
-Kelime Avı'nın ilk Flutter sürümü.
+Kelime Avı v0.1.0: ilk Flutter sürümü.
 
 - Günlük ders: 12, 20 ya da 30 madde; önce tekrarlar, sonra yeni maddeler
 - Sekiz soru tipi: anlamı bul, sözcüğü bul, deyimde boşluk, cümlede boşluk, hangi anlamda?, TDK'ya göre anlam, harf diz, eşleştir
