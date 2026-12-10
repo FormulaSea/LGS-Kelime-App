@@ -1,6 +1,5 @@
-Söz Kutusu v0.3.1
+Söz Kutusu v0.3.2
 
-ÖNEMLİ: İmza anahtarı değişti. Önce Veli > "Yedek al", sonra eski uygulamayı kaldır, bunu kur ve "Yedek yükle" ile ilerlemeni geri getir.
+- Anlatım ilkelerine 79 yeni örnek cümle eklendi; her ilkenin artık 14-17 örneği var. Aynı cümlenin tekrar tekrar gelmesi azalır, ilkeyi cümleden değil anlamdan tanımak kolaylaşır.
 
-- Güvenlik: repo herkese açıldığı için uygulamanın imza anahtarı yenilendi ve repodan kaldırıldı. Sonraki sürümler yine doğrudan üstüne kurulacak.
-- Güncelleme artık erişim anahtarı istemiyor.
+Kurulum: v0.3.1'in üstüne kurulur, ilerleme korunur.

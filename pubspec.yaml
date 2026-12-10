@@ -1,7 +1,7 @@
 name: kelime_avi
 description: LGS Türkçe sözcük, deyim ve atasözü çalışma uygulaması.
 publish_to: 'none'
-version: 0.3.1+5
+version: 0.3.2+6
 
 environment:
   sdk: '>=3.4.0 <4.0.0'

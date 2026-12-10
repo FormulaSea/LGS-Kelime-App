@@ -1419,6 +1419,46 @@
      "t": "Cümlelerde fazlalık sayılabilecek hiçbir ifade yok.",
      "src": "ek",
      "hard": false
+    },
+    {
+     "t": "Yazar cümlelerini gereksiz sözcüklerle doldurmamış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Metinde aynı anlamı taşıyan kelimeler yan yana kullanılmamış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Cümlelerden hangi sözcüğü çıkarsanız anlam bozuluyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar \"geri dönmek\", \"yukarı çıkmak\" gibi gereksiz tekrarlara düşmemiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Her sözcük yerinde ve gerekli; fazlalık yok.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar metindeki anlamca fazla sözcükleri tek tek ayıklamış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Metinde anlatım bozukluğuna yol açacak fazla bir sözcük bulunmuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Okur, cümlelerde atlanabilecek tek bir kelime bile bulamıyor.",
+     "src": "ek",
+     "hard": false
     }
    ]
   },
@@ -1476,6 +1516,46 @@
      "t": "Söyleyeceğini kısa ama derin cümlelerle anlatmış.",
      "src": "ek",
      "hard": false
+    },
+    {
+     "t": "Yazar uzun bir hayat hikâyesini birkaç cümleye sığdırmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kısa cümlelerle derin düşünceler aktarmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şairin bir dizesi, koca bir romanın anlatacaklarını anlatıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar söylemek istediklerini atasözü tadında, kısa ve yoğun cümlelerle dile getirmiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Her paragrafı, başka bir yazarın sayfalarca anlatacağı kadar şey söylüyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Az ama öz konuşan bir yazar.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazarın vecizeleri kısa olmalarına rağmen çok şey anlatıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Okur, birkaç satırda bir ömrün özetini buluyor.",
+     "src": "ek",
+     "hard": false
     }
    ]
   },
@@ -1526,6 +1606,41 @@
     },
     {
      "t": "Cümleler açık seçik, okur hiçbir yerde ne kastedildiğini düşünmek zorunda kalmıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazarın anlattıkları ikinci bir okumaya gerek kalmadan anlaşılıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Cümleler farklı yorumlara kapı aralamıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar okuru tahmin yürütmek zorunda bırakmıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Metindeki her ifade tek bir anlama geliyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bilimsel bir konuyu herkesin anlayacağı sözcüklerle açıklamış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar ne demek istediğini dolaylı yollara sapmadan söylemiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Okuyan herkes metinden aynı anlamı çıkarıyor.",
      "src": "ek",
      "hard": false
     }
@@ -1585,6 +1700,46 @@
      "t": "Merak duygusu kitabın sonuna kadar canlı kalıyor.",
      "src": "ek",
      "hard": false
+    },
+    {
+     "t": "Kitabın her sayfasında okuru yeni bir merak bekliyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Olay örgüsü öyle kurulmuş ki okur \"sonra ne olacak?\" diye sabırsızlanıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Gece yarısı başladığım romanı sabaha karşı bitirdim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar okuru bir olaydan ötekine soluk aldırmadan taşıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Öykü, ilk cümlesinden itibaren okuru içine çekiyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu kitap beni saatlerce başka hiçbir şeyle ilgilenemez hâle getirdi.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Her bölüm bir sonrakini okuma isteği uyandırarak bitiyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Romanın gizemi okuru son sayfaya kadar peşinden sürüklüyor.",
+     "src": "ek",
+     "hard": false
     }
    ]
   },
@@ -1640,6 +1795,46 @@
     },
     {
      "t": "Sesli okunduğunda kulağa hoş gelen bir ahengi var.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar okurun dilini zorlayacak ses tekrarlarından kaçınmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Cümleler birbirine pürüzsüz geçişlerle bağlanıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yüksek sesle okunduğunda hiçbir yerde tökezlenmiyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Sözcüklerin dizilişi okumayı kolaylaştırıyor, okur bir yerde takılıp kalmıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Metindeki ses uyumu okurken kulağı yormuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar ünsüz yığılmalarından kaçınarak cümlelerini kolay okunur kılmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şiirin dizeleri dilde kayıp gidiyor, okur hiç duraklamıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Uzun cümleler bile soluk kesmeden okunabiliyor.",
      "src": "ek",
      "hard": false
     }
@@ -1704,6 +1899,46 @@
      "t": "Sıradan bir olayı bambaşka bir dille anlatmış.",
      "src": "ek",
      "hard": false
+    },
+    {
+     "t": "Şair kimsenin kullanmadığı benzetmelerle şaşırtıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar türün alışılmış kalıplarını kırmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu romanda başka hiçbir kitapta rastlamadığımız bir anlatım var.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar çok anlatılmış bir aşk hikâyesini bambaşka bir pencereden anlatmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bir ressamın fırçası gibi yazarın kalemi de ilk bakışta tanınıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kendinden önceki ustaların izinden gitmek yerine yeni bir yol açmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Ne konusu ne dili daha önce okuduklarımıza benziyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar kimseyi yinelemeyen bir ses yakalamış.",
+     "src": "ek",
+     "hard": false
     }
    ]
   },
@@ -1754,6 +1989,46 @@
     },
     {
      "t": "İlk sayfada başlayan düşünce son sayfaya kadar aynı çizgide ilerliyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar giriş paragrafında ileri sürdüğü düşünceyi sonuç bölümünde de koruyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Metindeki örnekler ana düşünceyi destekliyor, onunla çelişmiyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Romanın başında korkak olarak çizilen kahraman, hiçbir sebep yokken bir anda gözü pek biri olmuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazarın bir sayfada savunduğunu başka bir sayfada çürüttüğü görülmüyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Olayların sırası ve nedenleri baştan sona mantıklı bir bütün oluşturuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Paragraftaki her cümle aynı ana düşünceye hizmet ediyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar savunduğu görüşten ödün vermeden yazısını sonlandırmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Karakterlerin konuşmaları kişilikleriyle uyum içinde.",
      "src": "ek",
      "hard": false
     }
@@ -1811,6 +2086,46 @@
     },
     {
      "t": "Yazıldığı günün modasıyla birlikte unutulup gitmedi.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu masallar kuşaktan kuşağa aktarılarak bugüne ulaştı.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şairin dizeleri yüzyıllar sonra bile dillerden düşmüyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Eser yazıldığı yüzyılın sorunlarını anlatsa da bugünün okuruna da sesleniyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Aradan bunca yıl geçmesine rağmen kitap hâlâ yeniden basılıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar geçici heveslere değil, insanın değişmeyen duygularına yönelmiş; bu yüzden eseri eskimiyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Dedemin gençliğinde okuduğu bu roman bugün benim de başucu kitabım.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Eser dönemin modası geçtikten sonra da okunmaya devam etti.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yüzyıllar önce yazılmış bu öğütler bugün de geçerliliğini koruyor.",
      "src": "ek",
      "hard": false
     }
@@ -1873,6 +2188,46 @@
      "t": "Anlatılanların hiçbirinde abartı yok, her şey gerçek hayattaki gibi.",
      "src": "ek",
      "hard": false
+    },
+    {
+     "t": "Yazar köy insanının yaşamını hiçbir şeyi süslemeden gözler önüne sermiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Romandaki olaylar gazete haberlerinden alınmış kadar sahici.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Karakterlerin konuşmaları sokakta duyduğumuz konuşmaların ta kendisi.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar yoksulluğu olduğu gibi, bütün çıplaklığıyla anlatmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Öyküde hayal ürünü hiçbir olay yok; her şey yaşanmış gibi.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar toplumu bir fotoğraf makinesi gibi olduğu gibi yansıtmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Okurken anlatılan mahallede bizzat yaşamış gibi oluyorsunuz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Karakterler kusurlarıyla, zaaflarıyla tam birer insan.",
+     "src": "ek",
+     "hard": false
     }
    ]
   },
@@ -1923,6 +2278,46 @@
     },
     {
      "t": "Her satırda okurun duygularına dokunmayı başarıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Romanın son sahnesi okuru gözyaşlarına boğuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şiiri okuduktan sonra uzun süre kendime gelemedim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazarın sözleri okurun yüreğine işliyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu öykü insanın içini burkuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kitabı okurken defalarca boğazım düğümlendi.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar okurda derin bir hüzün ve özlem uyandırmayı başarmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Okuyan herkesin içinde bir şeyleri harekete geçiren bir eser.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kitaptaki bir cümle günlerce kulağımda çınladı.",
      "src": "ek",
      "hard": false
     }
