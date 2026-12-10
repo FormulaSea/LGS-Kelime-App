@@ -8,3 +8,7 @@ build/
 .idea/
 *.iml
 .DS_Store
+
+# İmza anahtarları repoya girmez
+*.keystore
+*.jks

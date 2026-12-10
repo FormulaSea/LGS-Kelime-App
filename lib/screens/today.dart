@@ -296,8 +296,7 @@ class _UpdateBanner extends StatelessWidget {
           Text(
               p != null
                   ? 'İndiriliyor: %${(p * 100).round()}'
-                  : (app.updateMessage ??
-                      'İndirince Android kurulum ekranı açılır. İlerlemen korunur.'),
+                  : (app.updateMessage ?? _note(info.notes)),
               style: T.sans(12.5, color: C.sl)),
           SizedBox(height: 10),
           if (p != null)
@@ -316,4 +315,13 @@ class _UpdateBanner extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Sürüm notlarında "ÖNEMLİ" ile başlayan satır varsa onu gösterir.
+String _note(String notes) {
+  for (final line in notes.split('\n')) {
+    final t = line.trim();
+    if (t.startsWith('ÖNEMLİ')) return t;
+  }
+  return 'İndirince Android kurulum ekranı açılır. İlerlemen korunur.';
 }

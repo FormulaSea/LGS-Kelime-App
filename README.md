@@ -23,8 +23,8 @@ Her push'ta GitHub Actions analiz ve testleri çalıştırır, bir debug APK ür
 
 Play Store'a çıkana kadar uygulama kendini GitHub sürümlerinden günceller (`lib/updater.dart`): açılışta son sürüme bakar, yenisi varsa Bugün ekranında "İndir ve kur" bandı çıkar.
 
-- Repo özel olduğu için uygulamanın sürümleri görebilmesi gerekir. Veli > Güncelleme > "Anahtar gir" alanına bu repo için salt okunur (Contents: Read-only) bir fine-grained erişim anahtarı yapıştırılır. Anahtar yalnızca cihazda saklanır, yedeğe girmez.
-- APK'lar `android-signing/sideload.keystore` ile imzalanır; ayrıntı o klasördeki README'de.
+- Repo herkese açık, uygulama sürümleri anahtarsız görür.
+- APK'lar GitHub'daki `ANDROID_KEYSTORE_B64` gizli ayarındaki anahtarla imzalanır; ayrıntı `android-signing/README.md`'de.
 - Play Store sürümünde bu güncelleme kodu ve `REQUEST_INSTALL_PACKAGES` izni kaldırılmalı; mağaza kendi dışından güncellenen uygulamaları kabul etmez.
 
 ## İçerik

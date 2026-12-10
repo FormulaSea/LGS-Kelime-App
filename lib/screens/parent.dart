@@ -167,7 +167,7 @@ class _ParentScreenState extends State<ParentScreen> {
       case UpdateStatus.upToDate:
         return 'Uygulama güncel.';
       case UpdateStatus.needsToken:
-        return 'Sürümler görülemedi. Repo özelse erişim anahtarı gir.';
+        return 'Sürümler görülemedi. Biraz sonra yeniden dene.';
       case UpdateStatus.failed:
         return 'Denetlenemedi. İnternet bağlantısını kontrol et.';
       case null:
@@ -394,11 +394,14 @@ class _ParentScreenState extends State<ParentScreen> {
             Expanded(
                 child: GhostButton('Şimdi denetle',
                     onTap: app.checkingUpdate ? null : () => app.checkUpdate())),
-            SizedBox(width: 8),
-            Expanded(
-                child: GhostButton(
-                    app.updateToken.isEmpty ? 'Anahtar gir' : 'Anahtar kayıtlı',
-                    onTap: _editToken)),
+            if (app.updateToken.isNotEmpty ||
+                app.updateStatus == UpdateStatus.needsToken) ...[
+              SizedBox(width: 8),
+              Expanded(
+                  child: GhostButton(
+                      app.updateToken.isEmpty ? 'Anahtar gir' : 'Anahtar kayıtlı',
+                      onTap: _editToken)),
+            ],
           ],
         ),
         SizedBox(height: 20),

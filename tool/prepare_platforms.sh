@@ -16,6 +16,14 @@ if [ -f "$MANIFEST" ]; then
   grep -q 'REQUEST_INSTALL_PACKAGES' "$MANIFEST"
   dart run flutter_launcher_icons
   # Her derleme aynı anahtarla imzalansın ki yeni sürüm eskisinin üstüne kurulabilsin.
-  mkdir -p "$HOME/.android"
-  cp android-signing/sideload.keystore "$HOME/.android/debug.keystore"
+  # Anahtar repoda değil, GitHub'da ANDROID_KEYSTORE_B64 gizli ayarında durur.
+  if [ -n "${ANDROID_KEYSTORE_B64:-}" ]; then
+    mkdir -p "$HOME/.android"
+    printf '%s' "$ANDROID_KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
+  elif [ "${REQUIRE_SIGNING_KEY:-0}" = "1" ]; then
+    echo "ANDROID_KEYSTORE_B64 gizli ayarı yok; sürüm imzalanamaz." >&2
+    exit 1
+  else
+    echo "Uyarı: imza anahtarı yok, bu derleme cihazın kendi debug anahtarıyla imzalanacak." >&2
+  fi
 fi

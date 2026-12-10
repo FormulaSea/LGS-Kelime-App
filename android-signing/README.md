@@ -1,8 +1,9 @@
-# Deneme imzası
+# İmza anahtarı
 
-`sideload.keystore`, Play Store öncesi dönemde APK'ların hep aynı anahtarla imzalanması için burada. Böylece GitHub'dan inen yeni sürüm telefondaki eski sürümün üstüne kurulabiliyor.
+APK'lar her sürümde aynı anahtarla imzalanır; böylece GitHub'dan inen yeni sürüm telefondaki eskisinin üstüne kurulur.
 
-- Bu bir deneme anahtarı: parolası Android'in standart debug parolası (`android`), takma adı `androiddebugkey`.
-- Derleme sırasında `~/.android/debug.keystore` yerine kopyalanır (`tool/prepare_platforms.sh`).
-- Anahtar repoda durduğu sürece repoyu herkese açık yapma; açarsan anahtarı değiştir.
-- Play Store için ayrı, gizli tutulan bir yükleme anahtarı gerekir. O sürüme geçerken uygulama bir kez kaldırılıp yeniden kurulur.
+- Anahtar repoda tutulmaz. GitHub'da Settings > Secrets and variables > Actions altında `ANDROID_KEYSTORE_B64` adlı gizli ayarda, base64 olarak durur.
+- Derlemede `tool/prepare_platforms.sh` onu `~/.android/debug.keystore` yerine yazar. Takma ad `androiddebugkey`, parola Android'in standart debug parolası.
+- Sürüm iş akışı anahtar yoksa derlemeyi durdurur; yanlış anahtarla imzalı bir sürüm yayımlanmaz.
+- Anahtarın yedeği repo sahibinde. Kaybolursa yeni sürümler eskisinin üstüne kurulamaz; Play Store'a geçerken de bu anahtar Play App Signing için kullanılabilir.
+- v0.3.0'a kadar kullanılan eski deneme anahtarı repo herkese açılınca geçersiz sayıldı ve kaldırıldı.

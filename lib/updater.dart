@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 /// Play Store'a çıkana kadar: GitHub sürümlerinden güncelleme.
-/// Repo özelse salt okunur bir erişim anahtarı gerekir (Veli > Güncelleme).
+/// Repo herkese açık; anahtar gerekmez. Girilmiş bir anahtar varsa yine kullanılır.
 const String updateRepo = 'FormulaSea/LGS-Kelime-App';
 
 enum UpdateStatus { upToDate, available, needsToken, failed }
