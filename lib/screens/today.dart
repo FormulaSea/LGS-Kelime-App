@@ -19,6 +19,8 @@ class _Area {
 List<_Area> get _areas => [
   _Area('kitap', 'Ders kitabı listesi', 'K', toneCrimson),
   _Area('lgs', 'LGS\'de sorulanlar ve eklenenler', 'L', toneAmber),
+  _Area('cumle', 'Anlamına göre cümleler', 'C', toneViolet),
+  _Area('ilke', 'Anlatım ilkeleri', 'İ', toneBlue),
   _Area('kelime', 'Sözcükler', 'S', toneTeal),
   _Area('deyim', 'Deyimler', 'D', toneBlue),
   _Area('ata', 'Atasözleri', 'A', toneViolet),

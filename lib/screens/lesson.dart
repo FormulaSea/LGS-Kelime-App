@@ -204,6 +204,7 @@ class _LessonScreenState extends State<LessonScreen> {
     final parts = <String>[
       typeLabel[it.type]!,
       if (it.lgs) 'LGS\'de soruldu' else if (tierLabel[it.tier] != null) tierLabel[it.tier]!,
+      if (q.badge != null) q.badge!,
       st == null ? 'yeni' : '${st.r + st.w + 1}. karşılaşma',
     ];
     return Text(parts.join('  ·  '),
@@ -214,7 +215,11 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Widget _head(Question q, Tone tone) => Row(
         children: [
-          Kicker(kickerFor(q.kind), tone: tone),
+          Kicker(
+              q.kind == QKind.turBul && q.item?.type == ItemType.ilke
+                  ? 'ANLATIM İLKESİ'
+                  : kickerFor(q.kind),
+              tone: tone),
           SizedBox(width: 10),
           Expanded(
               child: Align(alignment: Alignment.centerRight, child: _meta(q))),
@@ -483,8 +488,14 @@ class _LessonScreenState extends State<LessonScreen> {
       );
     }
     final it = q.item!;
+    // Yanlış seçilen kavramın tanımı: farkı görmek için.
+    final wrongConcept = !wasRight && it.concept != null && picked != null
+        ? app.repo.conceptByName[picked]
+        : null;
     return Container(
       width: double.infinity,
+      constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.6),
       padding: EdgeInsets.fromLTRB(16, 18, 16, 16),
       decoration: BoxDecoration(
         color: C.paper,
@@ -501,6 +512,11 @@ class _LessonScreenState extends State<LessonScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
           Row(
             children: [
               Container(
@@ -525,11 +541,47 @@ class _LessonScreenState extends State<LessonScreen> {
             maxLines: 4,
             overflow: TextOverflow.ellipsis,
           ),
+          if (wrongConcept != null) ...[
+            SizedBox(height: 8),
+            Text.rich(
+              TextSpan(children: [
+                TextSpan(text: 'Senin seçtiğin '),
+                TextSpan(
+                    text: wrongConcept.name,
+                    style: TextStyle(fontWeight: FontWeight.w600)),
+                TextSpan(text: ': ${wrongConcept.def}'),
+              ]),
+              style: T.sans(13, color: C.sl),
+            ),
+          ],
+          if (q.explain != null && q.explain!.isNotEmpty) ...[
+            SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                  color: tone.soft, borderRadius: BorderRadius.circular(8)),
+              child: Text.rich(
+                TextSpan(children: [
+                  TextSpan(
+                      text: 'Ayırt et: ',
+                      style: TextStyle(
+                          fontWeight: FontWeight.w600, color: tone.color)),
+                  TextSpan(text: q.explain!),
+                ]),
+                style: T.sans(13, color: C.ink),
+              ),
+            ),
+          ],
           if (!wasRight) ...[
             SizedBox(height: 8),
             Text('Yarın tekrar sorulacak  ·  bu derste bir kez daha gelecek',
                 style: T.sans(12, color: C.muted)),
           ],
+                ],
+              ),
+            ),
+          ),
           SizedBox(height: 14),
           PrimaryButton('Devam et', color: tone.color, onTap: _next),
         ],

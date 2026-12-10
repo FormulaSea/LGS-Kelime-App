@@ -1,4 +1,4 @@
-enum ItemType { kelime, deyim, ata, essesli, yabanci }
+enum ItemType { kelime, deyim, ata, essesli, yabanci, cumle, ilke }
 
 const Map<ItemType, String> typeLabel = {
   ItemType.kelime: 'Sözcük',
@@ -6,6 +6,8 @@ const Map<ItemType, String> typeLabel = {
   ItemType.ata: 'Atasözü',
   ItemType.essesli: 'Eş sesli',
   ItemType.yabanci: 'Yabancı kelime',
+  ItemType.cumle: 'Cümlede anlam',
+  ItemType.ilke: 'Anlatım ilkesi',
 };
 
 /// Katmanlar: 0 eklenen / LGS'de sorulan, 1 ders kitabı, 2 sık kullanılanlar,
@@ -17,6 +19,66 @@ const Map<int, String> tierLabel = {
   5: 'TDK birleşik',
   6: 'TDK özel/terim',
 };
+
+class ConceptExample {
+  final String text;
+  final bool fromNotebook;
+  final bool hard;
+  const ConceptExample(this.text, this.fromNotebook, this.hard);
+}
+
+/// Anlamına göre cümle türü ya da anlatım ilkesi (assets/data/kavram.json).
+class Concept {
+  final String id;
+  final String group; // cumle, ilke
+  final String name;
+  final String def;
+  final bool defFromNotebook;
+  final String tip;
+  final List<String> contrast; // en çok karıştırılanlar, çeldirici olarak önce bunlar
+  final List<String> avoid; // çeldirici yapılmayacaklar (iki türe de uyabilecek cümleler yüzünden)
+  final List<String> cues;
+  final List<ConceptExample> examples;
+  const Concept({
+    required this.id,
+    required this.group,
+    required this.name,
+    required this.def,
+    required this.defFromNotebook,
+    required this.tip,
+    required this.contrast,
+    required this.avoid,
+    required this.cues,
+    required this.examples,
+  });
+
+  factory Concept.fromJson(Map<String, dynamic> j) {
+    List<String> strs(dynamic v) =>
+        v is List ? v.map((e) => e.toString()).toList() : <String>[];
+    final ex = <ConceptExample>[];
+    final raw = j['examples'];
+    if (raw is List) {
+      for (final e in raw) {
+        if (e is Map) {
+          ex.add(ConceptExample(e['t'].toString(), e['src'] == 'defter',
+              e['hard'] == true));
+        }
+      }
+    }
+    return Concept(
+      id: j['id'].toString(),
+      group: j['group'].toString(),
+      name: j['name'].toString(),
+      def: j['def'].toString(),
+      defFromNotebook: j['defSrc'] != 'ek',
+      tip: (j['tip'] ?? '').toString(),
+      contrast: strs(j['contrast']),
+      avoid: strs(j['avoid']),
+      cues: strs(j['cues']),
+      examples: ex,
+    );
+  }
+}
 
 class TdkSense {
   final String meaning;
@@ -38,6 +100,7 @@ class Item {
   bool lazy;
   bool custom;
   bool lgs;
+  Concept? concept;
 
   Item({
     required this.id,
@@ -52,6 +115,7 @@ class Item {
     this.lazy = false,
     this.custom = false,
     this.lgs = false,
+    this.concept,
   });
 
   /// Soru ve listelerde gösterilecek tek anlam.

@@ -1,10 +1,13 @@
-Söz Kutusu v0.2.0
+Söz Kutusu v0.3.0
 
-- Ses efektleri: doğru, yanlış, eşleşme ve ders sonu. Veli > Ayarlar'dan kapatılır.
-- Tema: sistem, açık ya da koyu; beş vurgu rengi (kırmızı, pembe, mavi, mor, turkuaz).
-- Kendiliğinden güncelleme: uygulama açılışta GitHub'daki son sürüme bakar, yenisi varsa "İndir ve kur" bandı çıkar. Repo özel olduğu için Veli > Güncelleme'ye bir kez erişim anahtarı girmek gerekir.
-- Sürüm APK'sında yazı tiplerinin inmesi için internet izni eklendi.
+Yeni: Anlamına göre cümleler ve anlatım ilkeleri
 
-ÖNEMLİ, bu sürüme özel: imza anahtarı değişti, o yüzden bu APK eskisinin üstüne kurulmaz. Önce Veli > "Yedek al" ile ilerlemeyi kopyala, eski uygulamayı kaldır, bunu kur, sonra "Yedek yükle" ile geri getir. Sonraki sürümler doğrudan üstüne kurulacak.
+- 21 cümle türü (öneri, varsayım, eleştiri, öz eleştiri, ön yargı, uyarı, yakınma, sitem, pişmanlık, hayıflanma, küçümseme, azımsama, beklenti, tasarı, tahmin, olasılık, aşamalı durum, kanıksama, yadsıma, içerik, üslup)
+- 10 anlatım ilkesi (duruluk, özlülük, açıklık, sürükleyicilik, akıcılık, özgünlük, tutarlılık, kalıcılık, gerçekçilik, etkileyicilik)
+- Tanımlar ve örnekler Dilara'nın defterinden; her türe ek örnek cümleler eklendi. Yıldızlı cümleler zor soru olarak geliyor.
+- Altı soru tipi: cümlenin anlamını bul, "hangisi?" (en çok karıştırılan iki tür), türe uyan cümleyi bul, tanımdan türü bul, ipucu sözcüğü, paragraf
+- Cevaptan sonra "Ayırt et" notu ve yanlış seçilen türün tanımı çıkıyor
+- Bugün ekranında iki yeni alan; karma derslere de karışıyor
+- Sözlükte her türün tanımı ve bütün örnekleri
 
-APK, mağaza için değil deneme için imzalandı.
+Kurulum: Uygulama açılışta güncellemeyi gösterir ya da APK'yı indirip v0.2.0'ın üstüne kur. İlerleme korunur.

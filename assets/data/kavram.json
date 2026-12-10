@@ -1,0 +1,1932 @@
+{
+ "concepts": [
+  {
+   "id": "oneri",
+   "group": "cumle",
+   "name": "Öneri",
+   "def": "Bir sorunu çözmek ya da daha iyiye ulaşmak için görüş bildirmektir.",
+   "defSrc": "defter",
+   "tip": "Öneri çözüm ya da daha iyisini gösterir; uyarı bir tehlikeye ya da yanlışa karşı dikkat çeker.",
+   "contrast": [
+    "uyari",
+    "tasari",
+    "varsayim"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Daldaki elmayı almak için merdiven kullanmalısın.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Her gün kitap okuman sana çok şey kazandırır.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Konuyu iyice anlamak istiyorsan önce konuyu tekrar et, sonra soru çöz.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Sabırlı hareket etmemiz daha hayırlı olacak.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Ders çalışırken telefonunu başka odaya bırakırsan daha verimli olursun.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bence bu sorunu öğretmeninle konuşarak çözebilirsin.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kararsız kaldığın soruları sona bırakmayı dene.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kitaplarını konulara göre ayırırsan aradığını daha kolay bulursun.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yanlış yaptığın soruları bir deftere yazman işine yarar.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Arkadaşınla küs kalacağına gidip onunla konuşmalısın.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "varsayim",
+   "group": "cumle",
+   "name": "Varsayım",
+   "def": "Gerçekleşmemiş bir şeyi gerçekleşmiş gibi ya da gerçekleşmiş bir şeyi gerçekleşmemiş gibi hayal etmeye teşvik eder.",
+   "defSrc": "defter",
+   "tip": "Varsayımda \"diyelim ki, tut ki, farz et\" ile bir durum hayal ettirilir; olasılıkta bir şeyin olabileceği söylenir.",
+   "contrast": [
+    "olasilik",
+    "tahmin",
+    "oneri"
+   ],
+   "avoid": [],
+   "cues": [
+    "diyelim ki",
+    "tut ki",
+    "farz et",
+    "varsayalım ki"
+   ],
+   "examples": [
+    {
+     "t": "Diyelim ki uçağa yetişemedin.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bir an için hayallerinin gerçek olduğunu düşün.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Tut ki puanın o okula yetmedi.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Diyelim ki sözlüde çalıştığın konu çıktı.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Farz et ki yarın okul tatil oldu.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Diyelim ki bütün parayı sen kazandın, ne yapardın?",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Tut ki yarın hiç elektrik olmayacak.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Varsayalım ki bu şehirde hiç araba yok.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Diyelim ki bu kitabı sen yazdın.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Tut ki otobüs gecikti, toplantıya nasıl yetişeceksin?",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "elestiri",
+   "group": "cumle",
+   "name": "Eleştiri",
+   "def": "Bir yapıt, bir durum ya da bir insan hakkında olumlu veya olumsuz fikir belirten cümlelerdir.",
+   "defSrc": "defter",
+   "tip": "Eleştiride başkası ya da bir eser değerlendirilir; öz eleştiride kişi kendini değerlendirir.",
+   "contrast": [
+    "oz_elestiri",
+    "on_yargi",
+    "kucumseme"
+   ],
+   "avoid": [
+    "uslup",
+    "icerik",
+    "yakinma"
+   ],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Yazar konuyu anlaşılır bir dille ele almış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Hakem son maçı iyi yönetti.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu firmanın ürünleri eskisi kadar iyi değil.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Kimi öyküleri öykü olmaktan çok köşe yazısı.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Filmin müzikleri güzel ama senaryosu oldukça zayıf.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar karakterlerini yeterince derinleştirememiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu yıl açılan sergi önceki yıllardan çok daha başarılıydı.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Romanın son bölümü aceleyle yazılmış gibi.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Oyuncular rollerinin hakkını vermiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şairin ilk kitabındaki şiirler sonrakilerden daha içten.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "oz_elestiri",
+   "group": "cumle",
+   "name": "Öz eleştiri",
+   "def": "Kişinin kendi davranışları ve durumu hakkında görüş bildirmesidir.",
+   "defSrc": "defter",
+   "tip": "Öz eleştiride kişi kendini değerlendirir; pişmanlıkta yaptığı bir şeyden rahatsızlık duyar, \"keşke\" ya da \"hata\" der.",
+   "contrast": [
+    "elestiri",
+    "pismanlik",
+    "kaniksama"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Zamanı iyi kullanamadığım için sınavda başarısız oldum.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "35 yaşına geldim, hâlâ güzel yazmayı beceremiyorum.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Düşünmeden konuşarak kalbini kırdım.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu aralar kitap okumaya özen gösteriyorum.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Ben insanları dinlemek yerine hep kendim konuşuyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Sorulara acele ederek baktığım için kolay soruları kaçırıyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Odamı hiçbir zaman düzenli tutamıyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Son zamanlarda arkadaşlarıma karşı fazla sabırsızım.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Planlarımı hep son ana bırakan biriyim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazılarımda gereğinden fazla süslü kelime kullanıyorum.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "on_yargi",
+   "group": "cumle",
+   "name": "Ön yargı",
+   "def": "Sonucu henüz belli olmamış bir durum hakkında, sonuca dair kesin bir görüş belirtmektir.",
+   "defSrc": "defter",
+   "tip": "Ön yargıda dayanak yokken kesin konuşulur; tahmin bir belirtiye dayanır, olasılıkta kesinlik yoktur.",
+   "contrast": [
+    "tahmin",
+    "olasilik",
+    "beklenti"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Bu işi asla başaramaz.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu kitap bu sene çok satacak.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Sizin takım haftaya da kaybedecek.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Ben zaten onun suçlu olduğunu baştan beri biliyordum.",
+     "src": "defter",
+     "hard": true
+    },
+    {
+     "t": "O çocuk bu sınavı kesinlikle geçemez.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu film hiç kimsenin ilgisini çekmeyecek.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yeni gelen öğretmen de diğerleri gibi sıkıcı çıkacak.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu şirketten iyi bir ürün asla çıkmaz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Daha okumadım ama bu kitap kesin sıkıcıdır.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu proje daha başlamadan batacak.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "uyari",
+   "group": "cumle",
+   "name": "Uyarı",
+   "def": "Kişileri yanlış davranışlardan uzak tutmak, onlara bir şeyi hatırlatmak için kurulan cümlelerdir.",
+   "defSrc": "defter",
+   "tip": "Uyarı bir yanlışa ya da tehlikeye karşı dikkat çeker; öneri daha iyisi için yol gösterir.",
+   "contrast": [
+    "oneri",
+    "yadsima",
+    "sitem"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Kışın zincir takmadan yola çıkmayın.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yemekten önce ellerini yıkamalısın.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Dilini tutmayı öğrenemezsen etrafında kimsecikler kalmaz.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Üzerime bu kadar gelmeyin!",
+     "src": "defter",
+     "hard": true
+    },
+    {
+     "t": "Dışarıdan yiyecek, içecek getirmek yasaktır.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Sağa dönerken yayaya yol ver!",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Sınav sırasında telefonlarınızı kapalı tutun.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Dikkat et, ocak hâlâ sıcak!",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kırmızı ışıkta karşıya geçmeyin.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Prizlere metal cisimler sokmayın.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Merdivenlerde itişip kakışmayın.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "yakinma",
+   "group": "cumle",
+   "name": "Yakınma",
+   "def": "Bir kişinin davranışlarından duyulan rahatsızlığın başka bir kişiye ya da ortaya söylenmesidir (dedikodu, gıybet).",
+   "defSrc": "defter",
+   "tip": "Yakınmada rahatsızlık başkasına anlatılır (o, onlar); sitemde kişinin yüzüne söylenir (sen, siz).",
+   "contrast": [
+    "sitem",
+    "hayiflanma",
+    "pismanlik"
+   ],
+   "avoid": [
+    "elestiri"
+   ],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Gittiğinden beri hiç aramadı.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Nerede nasıl davranacağını bir öğrenebilse.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "İnsanlar hâlâ uğradıkları haksızlıklara ses çıkarmıyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Kardeşim odama hiç izin almadan giriyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Komşular her gece gürültü yapıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu şehirde artık kimse kimseye selam vermiyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Arkadaşım sözünü bir kez olsun tutmadı.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kantinde sağlıklı tek bir yiyecek bulamıyoruz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Teyzem bizi hiç ziyarete gelmiyor.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "sitem",
+   "group": "cumle",
+   "name": "Sitem",
+   "def": "Bir kişinin davranışlarından duyulan rahatsızlığı o kişinin yüzüne söylemektir.",
+   "defSrc": "defter",
+   "tip": "Sitemde rahatsızlık kişinin yüzüne söylenir (sen, siz); yakınmada başkasına anlatılır (o, onlar).",
+   "contrast": [
+    "yakinma",
+    "uyari",
+    "pismanlik"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Davete beni çağırmamışsın.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Gittiğinden beri hiç aramadın.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bir yudum mutluluğu bize çok gördünüz.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Doğum günümü bir kez olsun hatırlamadın.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Sözünü yine tutmadın.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Hastalandığımda bir kez bile hâlimi sormadınız.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Beni beklemeden gitmişsiniz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bunca yıllık dostluğumuzu bir anda unuttun.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Sırrımı herkese anlatmışsın.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "pismanlik",
+   "group": "cumle",
+   "name": "Pişmanlık",
+   "def": "Gerçekleştirilen bir eylemden duyulan rahatsızlığı dile getiren cümlelerdir.",
+   "defSrc": "defter",
+   "tip": "Pişmanlıkta yapılmış bir şeyden üzüntü duyulur (\"keşke söylemeseydim\"); hayıflanmada yapılamamış bir şeyden (\"keşke gitseydim\").",
+   "contrast": [
+    "hayiflanma",
+    "oz_elestiri",
+    "sitem"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Keşke ona bu sözleri söylemeseydim.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu motosikleti almamız bir hataydı.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Buzlu yolda bu kadar hızlı kullanmasaydım.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Keşke o gün arkadaşıma bağırmasaydım.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Sınavdan önceki gece geç yatmam büyük bir hataydı.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "O kazağı aldığıma pişman oldum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Keşke bu kadar çok tatlı yemeseydim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Telefonumu otobüste unutmasaydım şimdi bu kadar uğraşmazdım.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "O filme gittiğime pişmanım, hiç beğenmedim.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "hayiflanma",
+   "group": "cumle",
+   "name": "Hayıflanma",
+   "def": "Gerçekleşmemiş bir şeyden duyulan rahatsızlığın dile getirilmesidir.",
+   "defSrc": "defter",
+   "tip": "Hayıflanmada yapılamamış bir şeye üzülünür (\"keşke gitseydim\"); pişmanlıkta yapılmış bir şeye (\"keşke söylemeseydim\").",
+   "contrast": [
+    "pismanlik",
+    "beklenti",
+    "yakinma"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Öğretmenimin anlattıklarını keşke defterime yazsaydım.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "O arabayı almayı dilerdim.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Gençlikte bir güzel gezip dolaşmak varmış.",
+     "src": "defter",
+     "hard": true
+    },
+    {
+     "t": "Keşke o geziye ben de katılsaydım.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Çocukken bir müzik aleti öğrenmiş olmayı isterdim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Fırsatım varken İngilizcemi geliştirmeliydim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Keşke dedemi daha çok dinleseydim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "O konsere gidebilmeyi ne çok isterdim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Keşke o gün sınıf başkanlığına aday olsaydım.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "kucumseme",
+   "group": "cumle",
+   "name": "Küçümseme",
+   "def": "Bir kişinin şahsına ait bir özelliği önemsememe, hafife alma anlamı taşıyan cümlelerdir.",
+   "defSrc": "defter",
+   "tip": "Küçümseme bir kişiyi hafife alır; azımsama bir şeyin miktarca az olduğunu söyler.",
+   "contrast": [
+    "azimsama",
+    "on_yargi",
+    "elestiri"
+   ],
+   "avoid": [],
+   "cues": [
+    "güya",
+    "kendini ... sanıyor"
+   ],
+   "examples": [
+    {
+     "t": "Güya okuyacak da adam olacak.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu maçı kazanıp şampiyon olacaklarmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Sen kim, LGS'yi fullemek kim.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Sen mi bu bisikleti tamir edeceksin?",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "O da kendini ressam sanıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bir şarkı söyledi diye şarkıcı oldum sanıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Onun yaptığı da resim mi şimdi?",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Güya o da yazar olacakmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu çocuk mu bize satranç öğretecek?",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "azimsama",
+   "group": "cumle",
+   "name": "Azımsama",
+   "def": "Bir varlığın miktarca az, yetersiz olduğunu dile getirmektir.",
+   "defSrc": "defter",
+   "tip": "Azımsama bir şeyin miktarının az olduğunu söyler; küçümseme bir kişiyi hafife alır.",
+   "contrast": [
+    "kucumseme",
+    "yakinma",
+    "yadsima"
+   ],
+   "avoid": [],
+   "cues": [
+    "bu kadarcık",
+    "topu topu",
+    "bir tanecik"
+   ],
+   "examples": [
+    {
+     "t": "Bu kadarcık paraya çalışmam.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu kadar yemekle kim doyar?",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Senin bir tanecik tokan mı var?",
+     "src": "defter",
+     "hard": true
+    },
+    {
+     "t": "Bu kadarcık suyla bütün bahçe sulanmaz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "İki günlük tatil neye yeter ki?",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bir dilim ekmekle akşama kadar dayanamam.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu küçük çantaya bütün kitaplarım sığmaz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Topu topu beş dakika çalıştın.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bir avuç pirinçle bu kadar kişiye pilav mı olur?",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "beklenti",
+   "group": "cumle",
+   "name": "Beklenti",
+   "def": "Olması umulan durumların dile getirilmesidir. Beklenti gerçekleşmiş ya da gerçekleşmemiş olabilir.",
+   "defSrc": "defter",
+   "tip": "Beklentide olması umulan bir şey vardır; tasarıda kişi kendi yapacağı şeyi planlar.",
+   "contrast": [
+    "tasari",
+    "tahmin",
+    "on_yargi"
+   ],
+   "avoid": [],
+   "cues": [
+    "umuyorum",
+    "bekliyorum"
+   ],
+   "examples": [
+    {
+     "t": "Sınavdan 100 almayı umuyorum.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Babam doğum günümde bana kutu oyunu alacak.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Beni ödül törenine çağıracaklarını biliyordum.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bizi bu sefer daha sıcak karşılayacağını düşünmüştüm.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu yıl takımımızın şampiyon olmasını bekliyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Annemin akşam sevdiğim yemeği yapacağını umuyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Mektubuma yakında cevap gelir diye bekliyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Hafta sonu havanın güzel olmasını umuyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Öğretmenimin beni de yarışmaya seçeceğini düşünüyordum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Doğum günümde arkadaşlarımın sürpriz yapacağını umuyorum.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "tasari",
+   "group": "cumle",
+   "name": "Tasarı",
+   "def": "Gelecekte yapılması düşünülen eylemlerin belirtildiği cümlelerdir (plan cümleleri).",
+   "defSrc": "defter",
+   "tip": "Tasarıda kişi gelecekte yapacağı şeyi planlar; beklentide olmasını umduğu şey kendi elinde değildir.",
+   "contrast": [
+    "beklenti",
+    "olasilik",
+    "oneri"
+   ],
+   "avoid": [],
+   "cues": [
+    "karar verdim",
+    "planlıyorum",
+    "niyetliyim"
+   ],
+   "examples": [
+    {
+     "t": "Önümüzdeki ay tatile çıkmaya karar verdim.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu işin altından başarıyla çıkmayı amaçlıyoruz.",
+     "src": "defter",
+     "hard": true
+    },
+    {
+     "t": "Önümüzdeki ay bu dergi çıkacak.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yaz tatilinde yüzme kursuna gitmeyi planlıyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Lise bitince mimarlık okumayı düşünüyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Hafta sonu odamı baştan düzenleyeceğim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Gelecek yıl bir kitap yazmaya niyetliyim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu dönem her gün yarım saat koşmaya karar verdim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Okul bitince arkadaşlarımla kamp yapacağız.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "tahmin",
+   "group": "cumle",
+   "name": "Tahmin",
+   "def": "Bir olayın sonucunun gözlemlere, verilere, sezgilere dayanarak kestirilmesini ifade eder.",
+   "defSrc": "defter",
+   "tip": "Tahminde bir belirti vardır (bulutlar, saat, kalabalık); olasılıkta dayanak yoktur; ön yargıda dayanak olmadan kesin konuşulur.",
+   "contrast": [
+    "olasilik",
+    "on_yargi",
+    "varsayim"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Gökyüzünü bulutlar kapladı, yağmur yağabilir.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Annem meraktan patlıyordur şimdi.",
+     "src": "defter",
+     "hard": true
+    },
+    {
+     "t": "Şimdi öğretmen derse başlamıştır.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yollar çok kalabalık, eve geç kalacağız.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yüzü kızarmış, galiba ateşi var.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kapının önünde ayakkabılar var, misafir gelmiş olmalı.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Işıklar yanıyor, evde biri var herhalde.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Sabahtan beri hiçbir şey yemedi, şimdi çok acıkmıştır.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Saat dokuz oldu, film başlamıştır.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "olasilik",
+   "group": "cumle",
+   "name": "Olasılık",
+   "def": "Olması muhtemel durumlardan birini bir sebebe dayanmadan dile getirmektir.",
+   "defSrc": "defter",
+   "tip": "Olasılıkta dayanak yoktur, \"belki, -ebilir\" ile ihtimal bildirilir; tahminde bir belirtiye dayanılır.",
+   "contrast": [
+    "tahmin",
+    "varsayim",
+    "tasari"
+   ],
+   "avoid": [],
+   "cues": [
+    "kim bilir",
+    "belki"
+   ],
+   "examples": [
+    {
+     "t": "Tatilde Ankara'ya gidebiliriz.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Kim bilir, yarın belki yarından da yakın.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yarın size gelebilirim.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Belki hafta sonu sinemaya gideriz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Akşam yemeğe dayım da gelebilir.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kim bilir, belki bir gün ben de uzaya giderim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu kitabı ileride yeniden okuyabilirim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Belki bu yaz denize gideriz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yarın okul tatil olabilir.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "asamali",
+   "group": "cumle",
+   "name": "Aşamalı durum",
+   "def": "Bir olay ya da durum zaman içinde değişerek peyderpey artar ya da azalır.",
+   "defSrc": "defter",
+   "tip": "Aşamalı durumda değişim adım adım olur (\"gittikçe, günden güne\"); kanıksamada tekrar eden bir şey artık normal gelir.",
+   "contrast": [
+    "kaniksama",
+    "tahmin",
+    "beklenti"
+   ],
+   "avoid": [],
+   "cues": [
+    "gittikçe",
+    "giderek",
+    "günden güne",
+    "her geçen gün",
+    "gün geçtikçe",
+    "iyiden iyiye",
+    "yavaş yavaş"
+   ],
+   "examples": [
+    {
+     "t": "Yazdıkça yazasım geliyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Diktiğimiz fidan günden güne uzuyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Uçak havalandı, yavaş yavaş bulutların arasında kayboldu.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Hava gittikçe soğuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Okudukça okumak istiyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kardeşim her geçen gün biraz daha uzuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şehrin trafiği giderek çekilmez hâle geliyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Gün geçtikçe Türkçe sorularında daha hızlı oluyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bahçedeki çiçekler iyiden iyiye soldu.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "kaniksama",
+   "group": "cumle",
+   "name": "Kanıksama",
+   "def": "Bir eylemin çokça tekrarlanmasıyla o eyleme verilen tepkinin normalleştiğini, eylemin kabullenildiğini bildirir.",
+   "defSrc": "defter",
+   "tip": "Kanıksamada çok tekrar eden bir şey artık tepki uyandırmaz (\"artık şaşırtmıyor\"); aşamalı durumda bir şey adım adım değişir.",
+   "contrast": [
+    "asamali",
+    "yakinma",
+    "oz_elestiri"
+   ],
+   "avoid": [],
+   "cues": [
+    "artık şaşırmıyorum",
+    "alıştım"
+   ],
+   "examples": [
+    {
+     "t": "Takımımın her hafta kaybetmesi artık beni üzmüyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Haberlerde gördüğüm sıra dışı olaylar artık beni şaşırtmıyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu evdeki gürültüye artık alıştım.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Annemin sürekli uyarıları artık beni rahatsız etmiyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Trafikte beklemek artık gözümde büyümüyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Başta çok korkuyordum ama artık sınavlar beni heyecanlandırmıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kardeşimin geç kalmasına artık şaşırmıyoruz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Her sabah çalan alarm artık beni hiç irkiltmiyor.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "yadsima",
+   "group": "cumle",
+   "name": "Yadsıma",
+   "def": "Bir şeyi kabul etmeme ve reddetmedir (inkâr cümleleri).",
+   "defSrc": "defter",
+   "tip": "Yadsımada bir şey kabul edilmez ya da reddedilir; uyarıda karşıdakinin bir şeyi yapmaması istenir.",
+   "contrast": [
+    "uyari",
+    "kucumseme",
+    "sitem"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "İkram ettiğiniz yemeği yemeyeceğim.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu sözleri sana ben mi söyledim?",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu suçlamaları kesinlikle kabul etmiyorum.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Ben öyle bir şey söylemedim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Senin dediğin gibi bir şey olmadı.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Hayır, bu ödevi ben kopyalamadım.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Bu teklifi kabul etmem mümkün değil.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "O resmi ben çizmedim.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "icerik",
+   "group": "cumle",
+   "name": "İçerik",
+   "def": "Bir yazının konusunu, ne anlattığını bildiren cümlelerdir (Konu: Ne anlatıyor?).",
+   "defSrc": "defter",
+   "tip": "İçerik \"ne anlatıyor?\" sorusunun cevabıdır; üslup \"nasıl anlatıyor?\" sorusunun.",
+   "contrast": [
+    "uslup",
+    "tasari",
+    "tahmin"
+   ],
+   "avoid": [
+    "elestiri"
+   ],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Şiirlerinde ayrılık acısını işler.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Son romanında çocukluğunda yaşadığı zorlukları anlatmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bu kitapta bir köy öğretmeninin yaşadıkları anlatılıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şair bu şiirinde vatan sevgisini dile getirmiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Romanda göç eden bir ailenin hikâyesi ele alınmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar son denemesinde teknolojinin insan ilişkilerine etkisini işlemiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Öykülerinde genellikle çocukluk anılarını anlatır.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Belgesel, kutup ayılarının yaşam mücadelesini konu ediniyor.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "uslup",
+   "group": "cumle",
+   "name": "Üslup",
+   "def": "Yazarın dili, biçimi, cümlelerinin uzunluğu ya da kısalığı, sözcük seçimi, sanatlı ya da yalın oluşu gibi bilgileri içerir (Biçem: Nasıl anlatıyor?).",
+   "defSrc": "defter",
+   "tip": "Üslup \"nasıl anlatıyor?\" sorusunun cevabıdır; içerik \"ne anlatıyor?\" sorusunun.",
+   "contrast": [
+    "icerik",
+    "oneri",
+    "tasari"
+   ],
+   "avoid": [
+    "elestiri"
+   ],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Şair söz oyunlarına dayalı bir dil yerine günlük konuşma dilini tercih etmiş.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yazar gerçekleri kısa, yalın sözcüklerle ifade etmiş.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yazar uzun, iç içe geçmiş cümleler kurmayı seviyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şiirlerinde benzetmeleri ve kişileştirmeleri sıkça kullanıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Öykülerinde yöresel kelimelere bolca yer veriyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Romanını mektuplar biçiminde yazmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Cümleleri kısa ve vurucu.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şair ölçülü ve uyaklı bir dil kullanmış.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "duruluk",
+   "group": "ilke",
+   "name": "Duruluk",
+   "def": "Metinde gereksiz sözcüğe yer verilmemesidir; çıkarıldığında anlamda daralma ya da bozulma oluşturacak hiçbir kelime kullanılmamıştır.",
+   "defSrc": "defter",
+   "tip": "Duruluk: gereksiz sözcük yok. Özlülük: az sözle çok şey anlatılıyor.",
+   "contrast": [
+    "ozluluk",
+    "aciklik",
+    "akicilik"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Yazar metninde gereksiz sözcüklere yer vermemiştir.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Aynı anlama gelecek sözcükleri yan yana kullanmaktan kaçınmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "İfadeyi lüzumsuz ifadelerden arındırmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Bir yazının kusursuzluğu, eklenecek bir söz kalmamasıyla değil, çıkarılacak bir söz kalmamasıyla ölçülür.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yazar her cümlede yalnızca gerekli sözcükleri kullanmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Metinden tek bir sözcük çıkarsanız anlam eksik kalır.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Anlatımda gereksiz tekrarlara düşülmemiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Cümlelerde fazlalık sayılabilecek hiçbir ifade yok.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "ozluluk",
+   "group": "ilke",
+   "name": "Özlülük",
+   "def": "Az sözle çok şey anlatmaktır.",
+   "defSrc": "defter",
+   "tip": "Özlülük: az sözle çok şey anlatılıyor. Duruluk: gereksiz sözcük yok.",
+   "contrast": [
+    "duruluk",
+    "aciklik",
+    "ozgunluk"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Yazar atasözlerini çokça kullanmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Sayfalarca anlatılabilecek bir düşünceyi tek bir cümleye sığdırmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Metinde kelime kalabalığı yok, her sözcük yoğun bir anlam yüküne sahip.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yazar uzun uzun anlatılabilecek bir olayı birkaç cümleyle vermiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şair koca bir hayatı tek bir dizeye sığdırmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Az sözle çok şey söylemeyi başarmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Her cümlesi bir kitap kadar anlam taşıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Söyleyeceğini kısa ama derin cümlelerle anlatmış.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "aciklik",
+   "group": "ilke",
+   "name": "Açıklık",
+   "def": "Anlatılmak istenenin herkesçe kolayca anlaşılması, birden fazla anlama gelebilecek ifadelerden kaçınılmasıdır.",
+   "defSrc": "ek",
+   "tip": "Açıklık: anlatılan kolayca ve tek anlamda anlaşılır. Duruluk: gereksiz sözcük yoktur.",
+   "contrast": [
+    "duruluk",
+    "akicilik",
+    "ozluluk"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Yazar düşüncelerini herkesin anlayabileceği bir dille aktarmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Metinde birden fazla anlama gelebilecek hiçbir ifade yok.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Okur, yazarın ne demek istediğini hiç zorlanmadan anlıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Anlatım öylesine net ki yanlış anlaşılmaya yer bırakmıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar kapalı, anlaşılmaz ifadelerden uzak durmuş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Karmaşık bir konuyu bir çocuğun bile anlayacağı şekilde anlatmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Cümleler açık seçik, okur hiçbir yerde ne kastedildiğini düşünmek zorunda kalmıyor.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "surukleyicilik",
+   "group": "ilke",
+   "name": "Sürükleyicilik",
+   "def": "Metnin ne anlattığıyla, konusuyla ilgilidir; konu ilgi çekiciyse metin okuru peşinden sürükler.",
+   "defSrc": "defter",
+   "tip": "Konuyla ilgiliyse sürükleyicilik; metnin okunuşu ya da seslendirilişiyle ilgiliyse akıcılık.",
+   "contrast": [
+    "akicilik",
+    "etkileyicilik",
+    "tutarlilik"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "İlk sayfasından itibaren duyguyu öyle yakalamış ki kitabı elinden bırakmak imkânsız hâle gelmiş.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Okurken zamanın nasıl geçtiğini anlamıyorsunuz.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Okuyucunun ilgisini son satıra kadar diri tutmayı başarıyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Kitaba başlayınca bitirmeden bırakamadım.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Her bölümün sonunda bir sonraki bölümü merak ediyorsunuz.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Olaylar o kadar heyecanlı ki sayfalar kendiliğinden çevriliyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Romanı bir oturuşta bitirdim.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Merak duygusu kitabın sonuna kadar canlı kalıyor.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "akicilik",
+   "group": "ilke",
+   "name": "Akıcılık",
+   "def": "Yazarın nasıl anlattığıyla ilgilidir; metin duraksamadan, bir solukta, takılmadan okunur. Okurun diline dolanan, söylenmesi zor, ses uyumunu bozan harfler bulunan metinler akıcı değildir.",
+   "defSrc": "defter",
+   "tip": "Okunuşu ya da seslendirilişiyle ilgiliyse akıcılık; konusuyla ilgiliyse sürükleyicilik.",
+   "contrast": [
+    "surukleyicilik",
+    "aciklik",
+    "duruluk"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Ahenk ve ritim dengede tutulmuş.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Metni duraksama yaşamadan bir solukta, takılmadan okumamızı sağlıyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Cümleler dilde hiç takılmadan okunuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazarın sözcükleri arasında ses uyumu bozulmamış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Metni sesli okurken hiçbir yerde dilim sürçmedi.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Söylenişi zor sözcüklerden kaçınılmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Cümlelerin ritmi okumayı kolaylaştırıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Sesli okunduğunda kulağa hoş gelen bir ahengi var.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "ozgunluk",
+   "group": "ilke",
+   "name": "Özgünlük",
+   "def": "Kendine has olmaktır; başkasını taklit etmeden yeni bir söyleyiş ya da bakış açısı ortaya koymaktır.",
+   "defSrc": "defter",
+   "tip": "Özgünlük: kimseye benzemeyen, kendine has bir anlatım. Kalıcılık: eserin zamana dayanması.",
+   "contrast": [
+    "kalicilik",
+    "gercekcilik",
+    "etkileyicilik"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Yazar daha önce çizilmiş sınırların dışına çıkmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Kendi imzasını atmayı başarmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Başka bir sanatçının gölgesinde kalmamış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Kendine has bir dil ve bakış açısı kullanmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Metni okuduğunuzda yazarın kim olduğunu adını görmeden anlayabiliyorsunuz.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yazar bilinen bir konuya daha önce kimsenin bakmadığı bir açıdan bakmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şiirlerinde başka hiçbir şairde görmediğimiz imgeler var.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Kimseyi taklit etmeden kendi yolunu çizmiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Sıradan bir olayı bambaşka bir dille anlatmış.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "tutarlilik",
+   "group": "ilke",
+   "name": "Tutarlılık",
+   "def": "Bir konudan hiç sapmamaktır; metin boyunca ileri sürülen fikirler ve çizilen çerçeve baştan sona kusursuz bir mantık süzgecinden geçirilmiştir.",
+   "defSrc": "defter",
+   "tip": "Tutarlılık: fikirler ve karakterler baştan sona çelişmez. Sürükleyicilik: konu okuru merakla peşinden sürükler.",
+   "contrast": [
+    "aciklik",
+    "surukleyicilik",
+    "duruluk"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Yazarın ilk cümlelerde savunduğu ana düşünce, ilerleyen satırlarda da gölgelenmiyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Kitabın baş karakteri, kendisine çizilen portrenin dışında diyaloglara girmiyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yazar giriş bölümünde savunduğu fikirle çelişen hiçbir şey söylemiyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Metindeki düşünceler birbirini tamamlıyor, hiçbiri diğeriyle çelişmiyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Karakterlerin davranışları başından sonuna kadar kişilikleriyle uyumlu.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar konudan hiç sapmadan anlatmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "İlk sayfada başlayan düşünce son sayfaya kadar aynı çizgide ilerliyor.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "kalicilik",
+   "group": "ilke",
+   "name": "Kalıcılık",
+   "def": "Eserin yazıldığı dönemin sınırlarını aşıp sonraki dönemlerde de okunması, tazeliğini korumasıdır.",
+   "defSrc": "defter",
+   "tip": "Kalıcılık: eser yıllar geçse de okunur. Etkileyicilik: eser okurda derin bir iz bırakır.",
+   "contrast": [
+    "etkileyicilik",
+    "ozgunluk",
+    "gercekcilik"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Yazar sadece yaşadığı dönemin modasına sırtını yaslamamış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Eser hâlâ ilk günkü tazeliğini korumakta.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yıllar önce yazılan bu eser okurun ruhuna dokunmayı başarmakta.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Eser dönemin sınırlarını aşıp bugünlere ulaşmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yüz yıl önce yazılmasına rağmen bugün de severek okunuyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Eser her kuşaktan okura bir şey söylemeyi sürdürüyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Aradan geçen yıllar bu kitabın değerinden hiçbir şey eksiltmemiş.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazıldığı günün modasıyla birlikte unutulup gitmedi.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "gercekcilik",
+   "group": "ilke",
+   "name": "Gerçekçilik",
+   "def": "Anlatılanların gerçek hayattan alınmış, inandırıcı olmasıdır.",
+   "defSrc": "ek",
+   "tip": "Gerçekçilik: anlatılanlar hayatın içinden ve inandırıcı. \"Ayna tutmak\" gördüğünde gerçekçiliği düşün.",
+   "contrast": [
+    "etkileyicilik",
+    "ozgunluk",
+    "kalicilik"
+   ],
+   "avoid": [],
+   "cues": [
+    "ayna tutmak",
+    "iğne batırsan kan damlar"
+   ],
+   "examples": [
+    {
+     "t": "Yazarın karakterlerine iğne batırsan kan damlar.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Okurken sanki o ailenin yaşamının ortasındaymış gibi hissediyorsunuz.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Yazar karakterlerinin sevinçlerini de acılarını da sokaktaki insanın sıradan hayatından süzerek anlatmış.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Hikâyesinde adeta şehrin sokaklarına ayna tutuyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Romandaki karakterler sanki komşularımızmış gibi tanıdık.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Yazar olayları yaşanmış gibi inandırıcı bir şekilde anlatmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Öykülerdeki insanlar hayatın içinden alınmış.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Anlatılanların hiçbirinde abartı yok, her şey gerçek hayattaki gibi.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  },
+  {
+   "id": "etkileyicilik",
+   "group": "ilke",
+   "name": "Etkileyicilik",
+   "def": "Metnin okurda derin bir iz bırakması, duygularını harekete geçirmesidir.",
+   "defSrc": "ek",
+   "tip": "Etkileyicilik: eser okurun duygularına dokunur, iz bırakır. Sürükleyicilik: konu okuru merakla peşinden sürükler.",
+   "contrast": [
+    "surukleyicilik",
+    "kalicilik",
+    "gercekcilik"
+   ],
+   "avoid": [],
+   "cues": [],
+   "examples": [
+    {
+     "t": "Yazarın kelimeleri sayfalar ilerledikçe adeta okurun kalbine sızıyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "En umulmadık cümlelerde dahi insan ruhunun en derin köşelerine ışık tutuyor.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Kitabın kapağını kapattıktan sonra bile günlerce unutamayacağınız bir eser bu.",
+     "src": "defter",
+     "hard": false
+    },
+    {
+     "t": "Kitabı bitirdiğimde gözlerim dolmuştu.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Şiirin son dizesi okuru derinden sarsıyor.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Okuduktan sonra hayata bakışım değişti.",
+     "src": "ek",
+     "hard": false
+    },
+    {
+     "t": "Her satırda okurun duygularına dokunmayı başarıyor.",
+     "src": "ek",
+     "hard": false
+    }
+   ]
+  }
+ ]
+}

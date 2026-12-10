@@ -175,7 +175,9 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                       ? null
                       : (st.d <= today ? 'bugün' : '${st.d - today} gün sonra'),
                   onClose: () => _toggle(it),
-                  onTdk: it.type == ItemType.deyim || it.type == ItemType.ata
+                  onTdk: it.type == ItemType.deyim ||
+                          it.type == ItemType.ata ||
+                          it.concept != null
                       ? null
                       : () => _openTdk(it),
                   onDelete: it.custom
@@ -313,7 +315,33 @@ class _OpenEntry extends StatelessWidget {
               ),
             ),
             SizedBox(height: 10),
-            if (senses == null || senses.isEmpty)
+            if (item.concept != null) ...[
+              Text(item.meaning, style: T.serif(15.5, h: 1.5)),
+              if (item.concept!.tip.isNotEmpty) ...[
+                SizedBox(height: 8),
+                Text('Ayırt et: ${item.concept!.tip}',
+                    style: T.sans(13, color: C.sl)),
+              ],
+              SizedBox(height: 12),
+              Text('Örnekler',
+                  style: T.sans(12, color: C.muted, w: FontWeight.w500)),
+              SizedBox(height: 6),
+              for (final e in item.concept!.examples)
+                Padding(
+                  padding: EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                          child: Text(e.text, style: T.serif(15, h: 1.45))),
+                      SizedBox(width: 8),
+                      Text(e.fromNotebook ? 'defter' : 'ek',
+                          style: T.sans(11.5,
+                              color: e.fromNotebook ? C.violet : C.muted)),
+                    ],
+                  ),
+                ),
+            ] else if (senses == null || senses.isEmpty)
               Text(item.lazy ? 'Yükleniyor' : item.meaning,
                   style: T.serif(15.5, h: 1.5))
             else ...[

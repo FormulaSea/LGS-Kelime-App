@@ -176,6 +176,16 @@ Tone toneFor(QKind k) {
     case QKind.anlam:
     case QKind.kelime:
       return toneCrimson;
+    case QKind.turBul:
+    case QKind.tanimBul:
+      return toneViolet;
+    case QKind.ayirt:
+    case QKind.ipucu:
+      return toneAmber;
+    case QKind.cumleBul:
+      return toneBlue;
+    case QKind.paragraf:
+      return toneTeal;
   }
 }
 
@@ -197,6 +207,18 @@ String kickerFor(QKind k) {
       return 'ANLAMI BUL';
     case QKind.kelime:
       return 'SÖZCÜĞÜ BUL';
+    case QKind.turBul:
+      return 'CÜMLENİN ANLAMI';
+    case QKind.ayirt:
+      return 'HANGİSİ?';
+    case QKind.cumleBul:
+      return 'CÜMLEYİ BUL';
+    case QKind.tanimBul:
+      return 'TANIM';
+    case QKind.ipucu:
+      return 'İPUCU';
+    case QKind.paragraf:
+      return 'PARAGRAF';
   }
 }
 

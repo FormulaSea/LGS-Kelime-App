@@ -7,7 +7,15 @@ import 'text.dart';
 /// Tekrar aralıkları (gün): kutu 1..5.
 const List<int> intervals = [0, 1, 3, 7, 14, 30];
 
-enum QKind { anlam, kelime, tdkAnlam, hangiAnlam, cumle, bosluk, harf, esle }
+enum QKind {
+  anlam, kelime, tdkAnlam, hangiAnlam, cumle, bosluk, harf, esle,
+  // anlamına göre cümleler ve anlatım ilkeleri
+  turBul, ayirt, cumleBul, tanimBul, ipucu, paragraf,
+}
+
+const Set<QKind> conceptKinds = {
+  QKind.turBul, QKind.ayirt, QKind.cumleBul, QKind.tanimBul, QKind.ipucu, QKind.paragraf,
+};
 
 class StemPart {
   final String text;
@@ -26,6 +34,8 @@ class Question {
   final List<String> options;
   final String correct;
   final String? reveal; // kontrol sonrası boşlukta gösterilecek biçim
+  final String? explain; // cevaptan sonra gösterilen ayırt etme notu
+  final String? badge; // sorunun kaynağı (defterden, ek örnek)
   final String word; // harf dizme
   final List<String> tiles;
   final List<Item> matchLeft;
@@ -41,6 +51,8 @@ class Question {
     this.options = const [],
     this.correct = '',
     this.reveal,
+    this.explain,
+    this.badge,
     this.word = '',
     this.tiles = const [],
     this.matchLeft = const [],
@@ -168,6 +180,18 @@ class SessionBuilder {
   }
 
   List<QKind> kindsFor(Item it) {
+    final c = it.concept;
+    if (c != null) {
+      return [
+        QKind.turBul,
+        QKind.turBul,
+        QKind.ayirt,
+        QKind.cumleBul,
+        QKind.tanimBul,
+        if (c.cues.isNotEmpty) QKind.ipucu,
+        if (c.group == 'ilke') QKind.paragraf,
+      ];
+    }
     final single = !it.core.contains(' ');
     final n = norm(it.core).replaceAll(' ', '');
     final t = <QKind>[QKind.anlam, QKind.kelime];
@@ -203,6 +227,8 @@ class SessionBuilder {
   }
 
   Question makeQuestion(Item it, QKind kind, List<Item> all) {
+    if (it.concept != null) return _conceptQuestion(it, kind);
+    if (conceptKinds.contains(kind)) return makeQuestion(it, QKind.anlam, all);
     final same = _sample(
         all, (x) => x.type == it.type && x != it && !x.lazy && x.meaning.isNotEmpty);
     final others = same.length >= 3
@@ -385,6 +411,152 @@ class SessionBuilder {
         );
       case QKind.esle:
         return makeMatch([it]);
+      case QKind.turBul:
+      case QKind.ayirt:
+      case QKind.cumleBul:
+      case QKind.tanimBul:
+      case QKind.ipucu:
+      case QKind.paragraf:
+        return makeQuestion(it, QKind.anlam, all);
+    }
+  }
+
+  // ---- anlamına göre cümleler ve anlatım ilkeleri ----
+
+  Question _conceptQuestion(Item it, QKind kind) {
+    final c = it.concept!;
+    final box = progress.items[it.id]?.b ?? 0;
+    final ilke = c.group == 'ilke';
+    var k = kind;
+    if (!conceptKinds.contains(k)) k = QKind.turBul;
+    if (k == QKind.ipucu && c.cues.isEmpty) k = QKind.turBul;
+    if (k == QKind.paragraf && (!ilke || c.examples.length < 2)) k = QKind.turBul;
+    if (k == QKind.ayirt && c.contrast.isEmpty) k = QKind.turBul;
+
+    // Çeldiriciler: önce en çok karıştırılanlar, sonra aynı gruptan diğerleri.
+    List<Concept> distractors(int n) {
+      final out = <Concept>[];
+      for (final id in shuffled(c.contrast)) {
+        final x = repo.conceptById[id];
+        if (x != null && !out.contains(x)) out.add(x);
+        if (out.length >= n) return out;
+      }
+      final rest = repo.concepts.where((x) =>
+          x.group == c.group &&
+          x.id != c.id &&
+          !c.avoid.contains(x.id) &&
+          !x.avoid.contains(c.id) &&
+          !out.contains(x));
+      out.addAll(pick(rest, n - out.length));
+      return out;
+    }
+
+    // Kutu yükseldikçe defterdeki yıldızlı (zor) cümleler daha sık gelir.
+    ConceptExample example(Concept x, {Set<String> not = const {}}) {
+      final pool = x.examples.where((e) => !not.contains(e.text)).toList();
+      final src = pool.isEmpty ? x.examples : pool;
+      final hard = src.where((e) => e.hard).toList();
+      if (box >= 2 && hard.isNotEmpty && rnd.nextBool()) {
+        return hard[rnd.nextInt(hard.length)];
+      }
+      return src[rnd.nextInt(src.length)];
+    }
+
+    String badge(ConceptExample e) => e.fromNotebook ? 'defterden' : 'ek örnek';
+    final groupWord = ilke ? 'anlatım özelliği' : 'anlam';
+
+    switch (k) {
+      case QKind.ayirt:
+        final pairId = shuffled(c.contrast.take(2)).first;
+        final p = repo.conceptById[pairId];
+        if (p == null) return _conceptQuestion(it, QKind.turBul);
+        final e = example(c);
+        return Question(
+          kind: k,
+          item: it,
+          ask: 'Bu cümle hangisine örnektir?',
+          stem: [StemPart(e.text)],
+          stemIsSentence: true,
+          options: shuffled([c.name, p.name]),
+          correct: c.name,
+          explain: c.tip,
+          badge: badge(e),
+        );
+      case QKind.cumleBul:
+        final e = example(c);
+        final opts = <String>[e.text];
+        for (final d in distractors(3)) {
+          final t = example(d, not: opts.toSet()).text;
+          if (!opts.contains(t)) opts.add(t);
+        }
+        return Question(
+          kind: k,
+          item: it,
+          ask: ilke
+              ? 'Hangi cümle bu anlatım özelliğine örnektir?'
+              : 'Hangisi bu türde bir cümledir?',
+          stem: [StemPart(c.name)],
+          options: shuffled(opts),
+          correct: e.text,
+          explain: c.tip,
+          badge: badge(e),
+        );
+      case QKind.tanimBul:
+        return Question(
+          kind: k,
+          item: it,
+          ask: ilke
+              ? 'Bu tanım hangi anlatım ilkesine ait?'
+              : 'Bu tanım hangi cümle türüne ait?',
+          stem: [StemPart(c.def)],
+          stemIsSentence: true,
+          options: shuffled([c.name, ...distractors(3).map((x) => x.name)]),
+          correct: c.name,
+          explain: c.tip,
+          badge: c.defFromNotebook ? 'defterden' : null,
+        );
+      case QKind.ipucu:
+        final cue = c.cues[rnd.nextInt(c.cues.length)];
+        final ds = distractors(6)
+            .where((x) => !x.cues.any((q) => norm(q) == norm(cue)))
+            .take(3)
+            .map((x) => x.name);
+        return Question(
+          kind: k,
+          item: it,
+          ask: 'Bu ifade daha çok hangi ${ilke ? 'anlatım özelliğinin' : 'cümle türünün'} ipucudur?',
+          stem: [StemPart(cue)],
+          options: shuffled([c.name, ...ds]),
+          correct: c.name,
+          explain: c.tip,
+        );
+      case QKind.paragraf:
+        final a = example(c);
+        final b = example(c, not: {a.text});
+        return Question(
+          kind: k,
+          item: it,
+          ask: 'Bu paragrafta yazarın hangi anlatım özelliği öne çıkıyor?',
+          stem: [StemPart('${a.text} ${b.text}')],
+          stemIsSentence: true,
+          options: shuffled([c.name, ...distractors(3).map((x) => x.name)]),
+          correct: c.name,
+          explain: c.tip,
+          badge: a.fromNotebook || b.fromNotebook ? 'defterden' : 'ek örnek',
+        );
+      default:
+        final e = example(c);
+        return Question(
+          kind: QKind.turBul,
+          item: it,
+          ask: 'Bu cümlede hangi $groupWord var?',
+          stem: [StemPart(e.text)],
+          stemIsSentence: true,
+          options: shuffled([c.name, ...distractors(3).map((x) => x.name)]),
+          correct: c.name,
+          explain: c.tip,
+          badge: badge(e),
+        );
     }
   }
 
@@ -477,6 +649,14 @@ class SessionBuilder {
   /// bağlam soruları öne çıkar.
   List<QKind> _kindsForBox(Item it, int box) {
     final all = kindsFor(it);
+    if (it.concept != null) {
+      if (box <= 1) {
+        return all
+            .where((k) => k == QKind.turBul || k == QKind.tanimBul || k == QKind.ipucu)
+            .toList();
+      }
+      return [...all, QKind.ayirt, QKind.cumleBul, if (it.type == ItemType.ilke) QKind.paragraf];
+    }
     if (box <= 1) return all;
     final hard = all
         .where((k) =>
@@ -511,6 +691,7 @@ class SessionBuilder {
     const order = [
       ItemType.deyim, ItemType.deyim, ItemType.deyim, ItemType.deyim,
       ItemType.ata, ItemType.ata, ItemType.kelime, ItemType.kelime,
+      ItemType.cumle, ItemType.cumle, ItemType.ilke,
       ItemType.essesli, ItemType.yabanci,
     ];
     // Öncelikli maddeler (eklenen, LGS'de sorulan, ders kitabı) türden bağımsız öne gelir.

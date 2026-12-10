@@ -19,6 +19,9 @@ class Repository {
   final Map<String, Map<String, dynamic>> _letters = {};
   final Map<String, Future<Map<String, dynamic>>> _loading = {};
   Map<String, dynamic> _coreTdk = {};
+  final List<Concept> concepts = [];
+  final Map<String, Concept> conceptById = {};
+  final Map<String, Concept> conceptByName = {};
   int tdkCount = 0;
   bool ready = false;
 
@@ -117,6 +120,35 @@ class Repository {
         if (s.isNotEmpty) it.tdk = s;
       }
     }
+
+    // Anlamına göre cümleler ve anlatım ilkeleri.
+    try {
+      final kj = jsonDecode(await loader('assets/data/kavram.json'));
+      final list = kj is Map ? kj['concepts'] : null;
+      if (list is List) {
+        for (final raw in list) {
+          if (raw is! Map) continue;
+          final c = Concept.fromJson(Map<String, dynamic>.from(raw));
+          final type = c.group == 'ilke' ? ItemType.ilke : ItemType.cumle;
+          concepts.add(c);
+          conceptById[c.id] = c;
+          conceptByName[c.name] = c;
+          final it = Item(
+            id: 'kavram:${c.id}',
+            type: type,
+            tier: 2,
+            text: c.name,
+            core: c.name,
+            meaning: c.def,
+            meanings: [c.def],
+            concept: c,
+          );
+          items.add(it);
+          byId[it.id] = it;
+          byKey['${type.name}:${norm(c.name)}'] = it;
+        }
+      }
+    } catch (_) {}
 
     // LGS'de sorulanlar: [tür, metin, anlam] satırları, en öne alınır.
     try {

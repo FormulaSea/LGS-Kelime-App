@@ -53,11 +53,11 @@ void main() {
     });
 
     test('ders kurulur, her sorunun doğru cevabı seçeneklerde', () async {
-      for (final mode in ['karma', 'kitap', 'deyim', 'kelime', 'essesli']) {
+      for (final mode in ['karma', 'kitap', 'deyim', 'kelime', 'essesli', 'cumle', 'ilke']) {
         final p = Progress();
         final s =
             await SessionBuilder(repo, p, Random(7)).build(mode, 12, today: 100);
-        expect(s.items.length, 12, reason: mode);
+        expect(s.items.length, min(12, repo.countMode(mode)), reason: mode);
         expect(s.queue.length, greaterThanOrEqualTo(12), reason: mode);
         for (final q in s.queue) {
           if (q.kind == QKind.esle) {
@@ -79,7 +79,8 @@ void main() {
             expect(q.stem.where((p) => !p.blank).every((p) => p.text.isNotEmpty),
                 isTrue,
                 reason: '$mode ${q.kind} ${q.item?.text}');
-            expect(q.options.length, greaterThanOrEqualTo(3),
+            expect(q.options.length,
+                greaterThanOrEqualTo(q.kind == QKind.ayirt ? 2 : 3),
                 reason: '$mode ${q.kind} ${q.item?.text}');
             expect(q.options.contains(q.correct), isTrue,
                 reason: '$mode ${q.kind} ${q.item?.text}');
@@ -115,6 +116,53 @@ void main() {
       }
       expect(cumle, greaterThan(100));
       expect(hangi, greaterThan(20));
+    });
+
+    test('kavram verisi: 31 kavram, yeterli örnek, tekrarsız cümle', () {
+      expect(repo.concepts.length, 31);
+      expect(repo.countMode('cumle'), 21);
+      expect(repo.countMode('ilke'), 10);
+      final seen = <String, String>{};
+      for (final c in repo.concepts) {
+        expect(c.examples.length, greaterThanOrEqualTo(6), reason: c.id);
+        expect(c.tip, isNotEmpty, reason: c.id);
+        for (final id in [...c.contrast, ...c.avoid]) {
+          expect(repo.conceptById.containsKey(id), isTrue, reason: '${c.id} -> $id');
+          expect(repo.conceptById[id]!.group, c.group, reason: '${c.id} -> $id');
+        }
+        for (final e in c.examples) {
+          expect(seen.containsKey(e.text), isFalse,
+              reason: '${e.text} hem ${seen[e.text]} hem ${c.id}');
+          seen[e.text] = c.id;
+        }
+      }
+    });
+
+    test('kavram soruları: her tip, her kavram, doğru cevap tek ve seçeneklerde', () {
+      final b = SessionBuilder(repo, Progress(), Random(9));
+      for (final it in repo.items.where((i) => i.concept != null)) {
+        for (final k in conceptKinds) {
+          for (var r = 0; r < 6; r++) {
+            final q = b.makeQuestion(it, k, repo.items);
+            final why = '${it.text} ${q.kind}';
+            expect(conceptKinds.contains(q.kind), isTrue, reason: why);
+            expect(q.options.contains(q.correct), isTrue, reason: why);
+            expect(q.options.toSet().length, q.options.length, reason: why);
+            expect(q.options.length,
+                greaterThanOrEqualTo(q.kind == QKind.ayirt ? 2 : 3),
+                reason: why);
+            expect(q.stem.every((p) => p.text.isNotEmpty), isTrue, reason: why);
+            // çeldirici kavram adı, kaçınılacaklar listesinde olmamalı
+            for (final o in q.options) {
+              final oc = repo.conceptByName[o];
+              if (oc != null && oc != it.concept) {
+                expect(it.concept!.avoid.contains(oc.id), isFalse, reason: '$why $o');
+                expect(oc.group, it.concept!.group, reason: '$why $o');
+              }
+            }
+          }
+        }
+      }
     });
 
     test('karma ders ders kitabı maddelerini öne alır', () async {
