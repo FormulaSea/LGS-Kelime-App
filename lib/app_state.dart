@@ -179,6 +179,25 @@ class AppState extends ChangeNotifier {
 
   int get learned => learnedIn('karma');
 
+  int dueIn(String mode) {
+    final t = today;
+    var n = 0;
+    progress.items.forEach((id, s) {
+      if (s.d <= t) {
+        final it = repo.byId[id];
+        if (it != null && repo.inMode(it, mode)) n++;
+      }
+    });
+    return n;
+  }
+
+  /// "Sonra" denince güncelleme ekranı bu oturumda bir daha açılmaz.
+  bool updateSnoozed = false;
+  void snoozeUpdate() {
+    updateSnoozed = true;
+    notifyListeners();
+  }
+
   int get mastered {
     var n = 0;
     progress.items.forEach((_, s) {

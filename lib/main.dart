@@ -4,6 +4,7 @@ import 'app_state.dart';
 import 'screens/dictionary.dart';
 import 'screens/parent.dart';
 import 'screens/today.dart';
+import 'screens/update.dart';
 import 'theme.dart';
 
 final AppState app = AppState();
@@ -94,6 +95,7 @@ class Shell extends StatelessWidget {
         ),
       );
     }
+    if (app.update != null && !app.updateSnoozed) return UpdateScreen();
     return Scaffold(
       body: SafeArea(
         bottom: false,

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -68,8 +70,8 @@ class _LessonScreenState extends State<LessonScreen> {
     }
     s.record(it, ok);
     if (!ok && s.requeued.add(it.id)) {
-      s.queue.add(SessionBuilder(app.repo, app.progress)
-          .makeQuestion(it, QKind.anlam, app.repo.pool(s.mode)));
+      // Aynı soru, seçenekleri karıştırılarak dersin sonunda yeniden gelir.
+      s.queue.add(q.reshuffled(Random()));
     }
     if (ok) {
       HapticFeedback.lightImpact();
@@ -535,12 +537,16 @@ class _LessonScreenState extends State<LessonScreen> {
               TextSpan(
                   text: it.text,
                   style: TextStyle(fontWeight: FontWeight.w600)),
-              TextSpan(text: ': ${it.shownMeaning}'),
+              TextSpan(text: ': ${q.answer ?? it.shownMeaning}'),
             ]),
             style: T.sans(13.5),
-            maxLines: 4,
-            overflow: TextOverflow.ellipsis,
           ),
+          if (q.otherMeanings.isNotEmpty) ...[
+            SizedBox(height: 6),
+            Text(
+                '${it.type == ItemType.essesli ? 'Eş sesli; öteki anlamı' : 'Başka anlamları'}: ${q.otherMeanings.join('  ·  ')}',
+                style: T.sans(12.5, color: C.muted)),
+          ],
           if (wrongConcept != null) ...[
             SizedBox(height: 8),
             Text.rich(

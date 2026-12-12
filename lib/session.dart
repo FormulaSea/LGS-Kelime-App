@@ -35,6 +35,8 @@ class Question {
   final String correct;
   final String? reveal; // kontrol sonrası boşlukta gösterilecek biçim
   final String? explain; // cevaptan sonra gösterilen ayırt etme notu
+  final String? answer; // cevap ekranında gösterilecek anlam: sorunun sorduğu anlamın aynısı
+  final List<String> otherMeanings; // çok anlamlı maddelerde diğer anlamlar
   final String? badge; // sorunun kaynağı (defterden, ek örnek)
   final String word; // harf dizme
   final List<String> tiles;
@@ -52,6 +54,8 @@ class Question {
     this.correct = '',
     this.reveal,
     this.explain,
+    this.answer,
+    this.otherMeanings = const [],
     this.badge,
     this.word = '',
     this.tiles = const [],
@@ -59,6 +63,55 @@ class Question {
     this.matchRight = const [],
   });
 }
+
+extension QuestionCopy on Question {
+  /// Yanlış cevaptan sonra aynı soru, seçenekleri karıştırılmış hâliyle tekrar sorulur.
+  Question reshuffled(Random r) => Question(
+        kind: kind,
+        item: item,
+        ask: ask,
+        stem: stem,
+        stemIsSentence: stemIsSentence,
+        hint: hint,
+        options: (options.toList()..shuffle(r)),
+        correct: correct,
+        reveal: reveal,
+        explain: explain,
+        answer: answer,
+        otherMeanings: otherMeanings,
+        badge: badge,
+        word: word,
+        tiles: (tiles.toList()..shuffle(r)),
+        matchLeft: matchLeft,
+        matchRight: (matchRight.toList()..shuffle(r)),
+      );
+}
+
+Set<String> _toks(String s) =>
+    norm(s).split(' ').where((w) => w.length >= 3).toSet();
+
+/// İki anlam aynı şeyi mi söylüyor? Biri ötekini içeriyorsa ya da sözcüklerin
+/// çoğu ortaksa aynı sayılır; böyle bir seçenek çeldirici yapılmaz.
+bool similarMeaning(String a, String b) {
+  final na = norm(a), nb = norm(b);
+  if (na.isEmpty || nb.isEmpty) return false;
+  if (na == nb) return true;
+  if (na.length >= 4 && nb.length >= 4 && (na.contains(nb) || nb.contains(na))) {
+    return true;
+  }
+  final ta = _toks(a), tb = _toks(b);
+  if (ta.isEmpty || tb.isEmpty) return false;
+  final inter = ta.intersection(tb).length;
+  final small = ta.length < tb.length ? ta.length : tb.length;
+  return inter >= 2 && inter / small >= 0.6;
+}
+
+/// Bir maddenin bilinen bütün anlamları (liste ve TDK).
+List<String> meaningsOf(Item it) => [
+      if (it.meaning.isNotEmpty) it.meaning,
+      ...it.meanings,
+      ...?it.tdk?.map((s) => s.meaning),
+    ];
 
 class ItemResult {
   bool ok = true;
@@ -215,16 +268,25 @@ class SessionBuilder {
     return t;
   }
 
-  List<String> _distinct(Iterable<String> src, String correct, int n) {
+  List<String> _distinct(Iterable<String> src, String correct, int n,
+      {List<String> avoid = const []}) {
     final seen = <String>{norm(correct)};
     final out = <String>[];
     for (final s in src) {
-      if (s.isEmpty) continue;
+      if (s.isEmpty || s.startsWith('bk.')) continue;
+      if (similarMeaning(s, correct)) continue;
+      if (avoid.any((a) => similarMeaning(s, a))) continue;
+      if (out.any((o) => similarMeaning(o, s))) continue;
       if (seen.add(norm(s))) out.add(s);
       if (out.length >= n) break;
     }
     return out;
   }
+
+  List<String> _others(Item it, String shown) => [
+        for (final m in it.type == ItemType.essesli ? it.meanings : const <String>[])
+          if (!similarMeaning(m, shown)) m,
+      ];
 
   Question makeQuestion(Item it, QKind kind, List<Item> all) {
     if (it.concept != null) return _conceptQuestion(it, kind);
@@ -241,8 +303,11 @@ class SessionBuilder {
         final correct = it.type == ItemType.essesli && it.meanings.isNotEmpty
             ? it.meanings[rnd.nextInt(it.meanings.length)]
             : it.meaning;
-        final d = _distinct(shuffled(others).map((x) => x.shownMeaning), correct, 3);
+        final d = _distinct(shuffled(others).map((x) => x.shownMeaning), correct, 3,
+            avoid: meaningsOf(it));
         return Question(
+          answer: correct,
+          otherMeanings: _others(it, correct),
           kind: kind,
           item: it,
           ask: it.type == ItemType.essesli
@@ -258,8 +323,14 @@ class SessionBuilder {
         final m = it.type == ItemType.essesli && it.meanings.isNotEmpty
             ? it.meanings[rnd.nextInt(it.meanings.length)]
             : it.meaning;
-        final d = _distinct(shuffled(others).map((x) => x.text), it.text, 3);
+        // Aynı anlama gelen başka bir madde çeldirici olmasın (eş anlamlılar).
+        final cand = shuffled(others).where((x) =>
+            norm(x.core) != norm(it.core) &&
+            !meaningsOf(x).any((xm) => similarMeaning(xm, m)));
+        final d = _distinct(cand.map((x) => x.text), it.text, 3);
         return Question(
+          answer: m,
+          otherMeanings: _others(it, m),
           kind: kind,
           item: it,
           ask: it.type == ItemType.yabanci
@@ -275,9 +346,11 @@ class SessionBuilder {
         final pool = _sample(
             repo.items, (x) => x != it && x.type == it.type && x.tdk != null);
         final d = _distinct(
-            shuffled(pool).map((x) => x.tdk!.first.meaning), correct, 3);
+            shuffled(pool).map((x) => x.tdk!.first.meaning), correct, 3,
+            avoid: meaningsOf(it));
         if (d.length < 3) return makeQuestion(it, QKind.anlam, all);
         return Question(
+          answer: correct,
           kind: kind,
           item: it,
           ask: 'TDK\'ya göre anlamı hangisi?',
@@ -296,13 +369,14 @@ class SessionBuilder {
         for (var i = 0; i < it.tdk!.length; i++) {
           if (i != e.sense) own.add(it.tdk![i].meaning);
         }
+        // Diğer anlamlar çeldirici; cümledeki anlama çok yakın olanlar çıkarılır.
         var d = _distinct(shuffled(own), e.meaning, 3);
         if (d.length < 3) {
           final pool = _sample(repo.items, (x) => x != it && x.tdk != null);
           d = _distinct([
             ...d,
             ...shuffled(pool).map((x) => x.tdk!.first.meaning)
-          ], e.meaning, 3);
+          ], e.meaning, 3, avoid: meaningsOf(it));
         }
         if (d.length < 2) return makeQuestion(it, QKind.anlam, all);
         final toks = e.sentence.split(_ws);
@@ -327,6 +401,11 @@ class SessionBuilder {
           stemIsSentence: true,
           options: shuffled([e.meaning, ...d]),
           correct: e.meaning,
+          answer: e.meaning,
+          otherMeanings: [
+            for (final o in own)
+              if (!similarMeaning(o, e.meaning) && !o.startsWith('bk.')) o
+          ].take(3).toList(),
         );
       case QKind.cumle:
         final exs = _examples(it);
@@ -360,6 +439,7 @@ class SessionBuilder {
           hint: e.meaning,
           options: shuffled([it.core, ...d]),
           correct: it.core,
+          answer: e.meaning,
           reveal: shownForm,
         );
       case QKind.harf:
@@ -370,6 +450,8 @@ class SessionBuilder {
           ask: 'Harfleri dizerek sözcüğü yaz',
           stem: [StemPart(it.shownMeaning)],
           stemIsSentence: true,
+          answer: it.shownMeaning,
+          otherMeanings: _others(it, it.shownMeaning),
           word: w,
           tiles: shuffled(w.split('')),
           correct: w,
@@ -392,7 +474,14 @@ class SessionBuilder {
           }
         }
         final shown = words[idx].replaceAll(_punct, '');
-        final d = _distinct(shuffled(bank), shown, 3);
+        // Boşluğa konunca başka gerçek bir deyim/atasözü oluşturan sözcük çeldirici olmaz.
+        bool formsOther(String w) {
+          final alt = [...words]..[idx] = w;
+          final k = norm(alt.join(' '));
+          return repo.byKey.containsKey('deyim:$k') ||
+              repo.byKey.containsKey('ata:$k');
+        }
+        final d = _distinct(shuffled(bank).where((w) => !formsOther(w)), shown, 3);
         if (d.length < 3) return makeQuestion(it, QKind.anlam, all);
         return Question(
           kind: kind,
@@ -407,6 +496,7 @@ class SessionBuilder {
           hint: it.meaning,
           options: shuffled([shown, ...d]),
           correct: shown,
+          answer: it.meaning,
           reveal: shown,
         );
       case QKind.esle:

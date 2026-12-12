@@ -75,7 +75,7 @@ class Repository {
     final out = <TdkSense>[];
     if (raw is List) {
       for (final a in raw) {
-        if (a is List && a.isNotEmpty) {
+        if (a is List && a.isNotEmpty && !a[0].toString().startsWith('bk.')) {
           final ex = <String>[];
           if (a.length > 2 && a[2] is List) {
             for (final e in a[2] as List) {
@@ -251,7 +251,7 @@ class Repository {
     for (final m in e) {
       if (m is List && m.length > 2 && m[2] is List) {
         for (final a in m[2] as List) {
-          if (a is List && a.isNotEmpty) {
+          if (a is List && a.isNotEmpty && !a[0].toString().startsWith('bk.')) {
             final ex = a.length > 2 ? a[2].toString() : '';
             list.add(TdkSense(a[0].toString(),
                 a.length > 1 ? a[1].toString() : '', ex.isEmpty ? [] : [ex]));

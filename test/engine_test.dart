@@ -165,6 +165,68 @@ void main() {
       }
     });
 
+    test('soru içinde anlam tutarlı: cevap ekranı sorulan anlamı gösterir', () async {
+      final b = SessionBuilder(repo, Progress(), Random(11));
+      final dag = repo.items.firstWhere(
+          (i) => i.type == ItemType.essesli && i.core == 'dağ');
+      for (var r = 0; r < 30; r++) {
+        final q = b.makeQuestion(dag, QKind.anlam, repo.items);
+        expect(q.answer, q.correct);
+        expect(dag.meanings.contains(q.correct), isTrue);
+        expect(q.otherMeanings.any((m) => similarMeaning(m, q.correct)), isFalse);
+      }
+      final sample = repo.items
+          .where((i) => i.concept == null && !i.lazy && i.meaning.isNotEmpty)
+          .toList()
+        ..shuffle(Random(3));
+      final checked = sample.take(1500).toList();
+      await repo.ensureTdk(checked);
+      var n = 0;
+      for (final it in checked) {
+        for (final k in b.kindsFor(it).toSet()) {
+          final q = b.makeQuestion(it, k, repo.items);
+          if (q.kind == QKind.esle) continue;
+          final why = '${it.text} ${q.kind}';
+          expect(q.answer, isNotNull, reason: why);
+          expect(q.answer, isNotEmpty, reason: why);
+          if (q.kind == QKind.anlam ||
+              q.kind == QKind.tdkAnlam ||
+              q.kind == QKind.hangiAnlam) {
+            expect(q.answer, q.correct, reason: why);
+            for (final o in q.options) {
+              if (o == q.correct) continue;
+              expect(similarMeaning(o, q.correct), isFalse, reason: '$why: $o');
+              if (q.kind != QKind.hangiAnlam) {
+                expect(meaningsOf(it).any((m) => similarMeaning(m, o)), isFalse,
+                    reason: '$why: $o');
+              }
+            }
+          }
+          if (q.kind == QKind.kelime) {
+            expect(q.stem.single.text, q.answer, reason: why);
+            for (final o in q.options.where((o) => o != q.correct)) {
+              final other = repo.items.firstWhere((x) => x.text == o);
+              expect(meaningsOf(other).any((m) => similarMeaning(m, q.answer!)),
+                  isFalse,
+                  reason: '$why: $o');
+            }
+          }
+          expect(q.options.any((o) => o.startsWith('bk.')), isFalse, reason: why);
+          n++;
+        }
+      }
+      expect(n, greaterThan(2000));
+    });
+
+    test('benzer anlam ölçüsü', () {
+      expect(similarMeaning('"Yürü" komutu', 'Askerlikte yürü komutu'), isTrue);
+      expect(similarMeaning('Göğün en yüksek katı',
+          'İslam inanışına göre göğün en yüksek katı'), isTrue);
+      expect(similarMeaning('Çevresinden yüksek yer şekli',
+          'Kızgın demirle vurulan damga'), isFalse);
+      expect(similarMeaning('İyi, güzel', 'Çabuk olan, süratli'), isFalse);
+    });
+
     test('karma ders ders kitabı maddelerini öne alır', () async {
       final s = await SessionBuilder(repo, Progress(), Random(3))
           .build('karma', 12, today: 100);

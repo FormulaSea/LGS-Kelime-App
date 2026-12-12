@@ -11,22 +11,45 @@ import 'lesson.dart';
 class _Area {
   final String mode;
   final String label;
-  final String letter;
+  final String note; // kısa açıklama
+  final IconData icon;
   final Tone tone;
-  const _Area(this.mode, this.label, this.letter, this.tone);
+  final bool big; // tamamına bakılmayacak kadar büyük liste: oran gösterilmez
+  const _Area(this.mode, this.label, this.note, this.icon, this.tone,
+      {this.big = false});
 }
 
-List<_Area> get _areas => [
-  _Area('kitap', 'Ders kitabı listesi', 'K', toneCrimson),
-  _Area('lgs', 'LGS\'de sorulanlar ve eklenenler', 'L', toneAmber),
-  _Area('cumle', 'Anlamına göre cümleler', 'C', toneViolet),
-  _Area('ilke', 'Anlatım ilkeleri', 'İ', toneBlue),
-  _Area('kelime', 'Sözcükler', 'S', toneTeal),
-  _Area('deyim', 'Deyimler', 'D', toneBlue),
-  _Area('ata', 'Atasözleri', 'A', toneViolet),
-  _Area('essesli', 'Eş sesliler', 'E', toneCrimson),
-  _Area('yabanci', 'Yabancı kelimeler', 'Y', toneAmber),
-];
+class _Section {
+  final String title;
+  final List<_Area> areas;
+  const _Section(this.title, this.areas);
+}
+
+List<_Section> get _sections => [
+      _Section('Öncelikli', [
+        _Area('kitap', 'Ders kitabı listesi', '8. sınıf MEB kitabındaki sözcük, deyim ve atasözleri',
+            Icons.menu_book_outlined, toneCrimson),
+        _Area('lgs', 'LGS\'de sorulanlar ve eklediklerim', 'Sınavda çıkanlar ve senin eklediğin kelimeler',
+            Icons.star_outline_rounded, toneAmber),
+      ]),
+      _Section('Anlam bilgisi', [
+        _Area('cumle', 'Anlamına göre cümleler', 'Sitem, yakınma, ön yargı… 21 tür',
+            Icons.chat_bubble_outline_rounded, toneViolet),
+        _Area('ilke', 'Anlatım ilkeleri', 'Duruluk, özlülük, akıcılık… 10 ilke',
+            Icons.edit_note_rounded, toneTeal),
+      ]),
+      _Section('Söz varlığı', [
+        _Area('deyim', 'Deyimler', 'Önce en sık kullanılanlar', Icons.format_quote_rounded, toneBlue),
+        _Area('ata', 'Atasözleri', 'Önce en sık kullanılanlar', Icons.auto_stories_outlined,
+            C.tone('pink')),
+        _Area('essesli', 'Eş sesli sözcükler', 'Yazılışı aynı, anlamı farklı', Icons.compare_arrows_rounded,
+            toneViolet),
+        _Area('yabanci', 'Yabancı kelimeler', 'Türkçe karşılıklarıyla', Icons.translate_rounded, toneAmber),
+        _Area('kelime', 'Sözcükler', 'Ders kitabından başlar, TDK sözlüğüyle sürer',
+            Icons.spellcheck_rounded, toneTeal,
+            big: true),
+      ]),
+    ];
 
 class TodayScreen extends StatefulWidget {
   final VoidCallback onOpenDictionary;
@@ -136,16 +159,32 @@ class _TodayScreenState extends State<TodayScreen> {
           StatCell('%${recent.accuracy}', 'doğruluk', C.teal),
         ]),
         SizedBox(height: 24),
-        SectionHead('Alanlar',
+        SectionHead('Çalışma alanları',
             trailing: weeks > 0 ? 'LGS\'ye $weeks hafta' : null),
-        SizedBox(height: 8),
-        for (final a in _areas)
-          _AreaRow(
-            area: a,
-            learned: app.learnedIn(a.mode),
-            total: app.repo.countMode(a.mode),
-            onTap: () => _start(a.mode),
-          ),
+        SizedBox(height: 4),
+        Text('Bir alana dokununca yalnızca o alandan ders başlar.',
+            style: T.sans(12, color: C.muted)),
+        for (final sec in _sections) ...[
+          SizedBox(height: 16),
+          Text(sec.title.toUpperCase(),
+              style: T.mono(11, w: FontWeight.w600).copyWith(letterSpacing: 0.6)),
+          SizedBox(height: 4),
+          for (final a in sec.areas)
+            _AreaRow(
+              area: a,
+              learned: app.learnedIn(a.mode),
+              total: app.repo.countMode(a.mode),
+              due: app.dueIn(a.mode),
+              onTap: () {
+                if (a.mode == 'lgs' && app.repo.countMode('lgs') == 0) {
+                  widget.onOpenDictionary();
+                  toast(context, 'Sözlükte "Kelime ekle" ile başlayabilirsin');
+                  return;
+                }
+                _start(a.mode);
+              },
+            ),
+        ],
       ],
     );
   }
@@ -155,41 +194,92 @@ class _AreaRow extends StatelessWidget {
   final _Area area;
   final int learned;
   final int total;
+  final int due;
   final VoidCallback onTap;
   const _AreaRow(
       {required this.area,
       required this.learned,
       required this.total,
+      required this.due,
       required this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    final empty = total == 0;
+    final String line;
+    if (empty) {
+      line = 'Henüz yok  ·  sözlükten ekleyebilirsin';
+    } else if (area.big) {
+      line = '${trNum(learned)} öğrenildi  ·  ${trNum(total)} maddelik sözlük';
+    } else {
+      line = '${trNum(learned)} / ${trNum(total)} öğrenildi';
+    }
+    final ratio = empty || area.big ? null : (learned / total).clamp(0.0, 1.0);
     return Semantics(
       button: true,
+      label: '${area.label}. $line${due > 0 ? '. $due tekrar bekliyor' : ''}',
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
-        child: Container(
-          constraints: BoxConstraints(minHeight: 48),
-          decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: C.line))),
-          child: Row(
-            children: [
-              Container(
-                width: 26,
-                height: 26,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                    color: area.tone.soft, borderRadius: BorderRadius.circular(8)),
-                child: ExcludeSemantics(
-                  child: Text(area.letter,
-                      style: T.mono(12, color: area.tone.color, w: FontWeight.w600)),
+        child: ExcludeSemantics(
+          child: Container(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: C.line))),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                      color: area.tone.soft, borderRadius: BorderRadius.circular(10)),
+                  child: Icon(area.icon, size: 20, color: area.tone.color),
                 ),
-              ),
-              SizedBox(width: 10),
-              Expanded(child: Text(area.label, style: T.sans(13.5))),
-              Text('${trNum(learned)} / ${trNum(total)}', style: T.mono(12)),
-            ],
+                SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                              child: Text(area.label,
+                                  style: T.sans(14.5, w: FontWeight.w600))),
+                          if (due > 0)
+                            Container(
+                              padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              decoration: BoxDecoration(
+                                  color: area.tone.soft,
+                                  borderRadius: BorderRadius.circular(999)),
+                              child: Text('$due tekrar',
+                                  style: T.sans(11.5,
+                                      w: FontWeight.w600, color: area.tone.color)),
+                            )
+                          else
+                            Icon(Icons.chevron_right_rounded, size: 20, color: C.muted),
+                        ],
+                      ),
+                      SizedBox(height: 2),
+                      Text(area.note, style: T.sans(12, color: C.muted)),
+                      SizedBox(height: 6),
+                      Text(line, style: T.sans(12, color: C.sl)),
+                      if (ratio != null) ...[
+                        SizedBox(height: 6),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(2),
+                          child: LinearProgressIndicator(
+                              value: ratio,
+                              minHeight: 4,
+                              color: area.tone.color,
+                              backgroundColor: C.line),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
