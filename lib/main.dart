@@ -148,6 +148,8 @@ class _TabBar extends StatelessWidget {
             ],
           ),
           child: Row(
+            // Renkli parça hapın tam yüksekliğini alsın.
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (var i = 0; i < 3; i++) ...[
                 if (i > 0) SizedBox(width: 4),
