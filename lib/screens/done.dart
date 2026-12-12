@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../main.dart';
+import '../mascot.dart';
 import '../session.dart';
 import '../sfx.dart';
 import '../text.dart';
@@ -66,10 +67,19 @@ class _DoneScreenState extends State<DoneScreen> {
                     padding: EdgeInsets.all(18),
                     decoration: BoxDecoration(
                         color: C.crimsonSoft,
-                        borderRadius: BorderRadius.circular(16)),
+                        borderRadius: BorderRadius.circular(22)),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Center(
+                          child: Mascot(
+                              mood: sum.accuracy >= 0.6
+                                  ? MascotMood.party
+                                  : MascotMood.happy,
+                              size: 120,
+                              pop: true),
+                        ),
+                        SizedBox(height: 6),
                         Text('DERS TAMAM',
                             style: T.mono(11, color: C.crimson, w: FontWeight.w600)
                                 .copyWith(letterSpacing: 0.6)),

@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../main.dart';
+import '../mascot.dart';
 import '../models.dart';
 import '../session.dart';
 import '../sfx.dart';
+import '../text.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'done.dart';
@@ -31,6 +33,7 @@ class _LessonScreenState extends State<LessonScreen> {
   final Set<String> matchWrong = {};
   String? shakeId;
   bool finishing = false;
+  int run = 0; // üst üste doğru sayısı
 
   void _resetForQuestion() {
     picked = null;
@@ -83,6 +86,7 @@ class _LessonScreenState extends State<LessonScreen> {
     setState(() {
       checked = true;
       wasRight = ok;
+      run = ok ? run + 1 : 0;
     });
   }
 
@@ -347,7 +351,7 @@ class _LessonScreenState extends State<LessonScreen> {
           padding: EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: C.surface2,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Wrap(
             spacing: 6,
@@ -426,7 +430,7 @@ class _LessonScreenState extends State<LessonScreen> {
               decoration: BoxDecoration(
                 color: bg,
                 border: Border.all(color: border),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Text(
                 left ? it.text : it.shownMeaning,
@@ -471,6 +475,22 @@ class _LessonScreenState extends State<LessonScreen> {
 
   // ---- alt alan ----
 
+  /// Cevaptan sonra gösterilen öteki anlamlar: sorulan anlam dışındakiler,
+  /// birbirinin tekrarı olanlar ayıklanmış, en çok dört tane.
+  List<String> _otherMeanings(Question q, Item it) {
+    if (it.concept != null) return const [];
+    final ans = q.answer ?? it.shownMeaning;
+    final out = <String>[];
+    for (final m in [...q.otherMeanings, ...meaningsOf(it)]) {
+      if (m.isEmpty || m.startsWith('bk.') || m.startsWith('(')) continue;
+      if (similarMeaning(m, ans) || norm(m) == norm(ans)) continue;
+      if (out.any((o) => similarMeaning(o, m) || norm(o) == norm(m))) continue;
+      out.add(m);
+      if (out.length >= 4) break;
+    }
+    return out;
+  }
+
   Widget _bottom(Question q, Tone tone) {
     if (q.kind == QKind.esle) {
       final all = matchDone.length == q.matchLeft.length;
@@ -502,7 +522,7 @@ class _LessonScreenState extends State<LessonScreen> {
       decoration: BoxDecoration(
         color: C.paper,
         border: Border(top: BorderSide(color: C.line)),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         boxShadow: [
           BoxShadow(
               color: Color.fromRGBO(20, 20, 20, 0.08),
@@ -521,14 +541,28 @@ class _LessonScreenState extends State<LessonScreen> {
                 children: [
           Row(
             children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                    color: wasRight ? C.ok : C.bad, shape: BoxShape.circle),
+              Mascot(
+                  mood: !wasRight
+                      ? MascotMood.sad
+                      : (run >= 3 ? MascotMood.party : MascotMood.happy),
+                  size: 64,
+                  pop: true),
+              SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                        !wasRight
+                            ? 'Bu sefer olmadı'
+                            : (run >= 3 ? 'Harika!' : 'Doğru'),
+                        style: T.display(22, color: wasRight ? C.ok : C.bad)),
+                    if (wasRight && run >= 3)
+                      Text('$run doğru üst üste',
+                          style: T.sans(12.5, color: C.sl)),
+                  ],
+                ),
               ),
-              SizedBox(width: 8),
-              Text(wasRight ? 'Doğru' : 'Bu sefer olmadı', style: T.display(20)),
             ],
           ),
           SizedBox(height: 10),
@@ -541,11 +575,29 @@ class _LessonScreenState extends State<LessonScreen> {
             ]),
             style: T.sans(13.5),
           ),
-          if (q.otherMeanings.isNotEmpty) ...[
-            SizedBox(height: 6),
+          if (_otherMeanings(q, it).isNotEmpty) ...[
+            SizedBox(height: 10),
             Text(
-                '${it.type == ItemType.essesli ? 'Eş sesli; öteki anlamı' : 'Başka anlamları'}: ${q.otherMeanings.join('  ·  ')}',
-                style: T.sans(12.5, color: C.muted)),
+                it.type == ItemType.essesli
+                    ? 'Eş sesli; öteki anlamları'
+                    : 'Sözcüğün öteki anlamları',
+                style: T.sans(12, w: FontWeight.w600, color: C.muted)),
+            SizedBox(height: 4),
+            for (final (i, m) in _otherMeanings(q, it).indexed)
+              Padding(
+                padding: EdgeInsets.only(top: 3),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                        width: 20,
+                        child: Text('${i + 1}.',
+                            style: T.mono(12, color: C.muted))),
+                    Expanded(
+                        child: Text(m, style: T.sans(13, color: C.sl, h: 1.4))),
+                  ],
+                ),
+              ),
           ],
           if (wrongConcept != null) ...[
             SizedBox(height: 8),
@@ -566,7 +618,7 @@ class _LessonScreenState extends State<LessonScreen> {
               width: double.infinity,
               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                  color: tone.soft, borderRadius: BorderRadius.circular(8)),
+                  color: tone.soft, borderRadius: BorderRadius.circular(12)),
               child: Text.rich(
                 TextSpan(children: [
                   TextSpan(
@@ -650,7 +702,7 @@ class _Option extends StatelessWidget {
           decoration: BoxDecoration(
             color: bg,
             border: Border.all(color: border),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
             children: [
@@ -705,7 +757,7 @@ class _Tile extends StatelessWidget {
             decoration: BoxDecoration(
               color: bg,
               border: border ? Border.all(color: C.line2) : null,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: ExcludeSemantics(
               child: Text(letter,

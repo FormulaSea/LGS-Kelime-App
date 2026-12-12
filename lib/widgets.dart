@@ -19,11 +19,18 @@ class PrimaryButton extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          height: 46,
+          height: 50,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: enabled ? (color ?? C.crimson) : C.surface2,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: enabled
+                ? [
+                    BoxShadow(
+                        color: Color.lerp(color ?? C.crimson, Colors.black, 0.25)!,
+                        offset: Offset(0, 4))
+                  ]
+                : null,
           ),
           child: Text(label,
               style: T.sans(14,
@@ -54,7 +61,7 @@ class GhostButton extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
             border: Border.all(color: C.line2),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Text(label, style: T.sans(13.5, w: FontWeight.w500, color: color)),
         ),
@@ -96,9 +103,9 @@ class Kicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final tone = this.tone ?? toneCrimson;
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-          color: tone.soft, borderRadius: BorderRadius.circular(4)),
+          color: tone.soft, borderRadius: BorderRadius.circular(999)),
       child: Text(text,
           style: T.mono(11, color: tone.color, w: FontWeight.w600)
               .copyWith(letterSpacing: 0.6)),
@@ -190,12 +197,11 @@ class Sheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(18),
       child: Container(
         decoration: BoxDecoration(
           color: C.paper,
-          border: Border.all(color: C.line),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(18),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -230,7 +236,7 @@ class Segmented<V> extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(2),
       decoration: BoxDecoration(
-          color: C.surface2, borderRadius: BorderRadius.circular(10)),
+          color: C.surface2, borderRadius: BorderRadius.circular(14)),
       child: Row(
         children: [
           for (var i = 0; i < values.length; i++)
@@ -246,7 +252,7 @@ class Segmented<V> extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: values[i] == selected ? (color ?? C.crimson) : Colors.transparent,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(11),
                     ),
                     child: Text(labels[i],
                         maxLines: 1,

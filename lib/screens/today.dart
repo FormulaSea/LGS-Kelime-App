@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../main.dart';
+import '../mascot.dart';
 import '../text.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -102,49 +103,66 @@ class _TodayScreenState extends State<TodayScreen> {
       why = '$size yeni madde. Bitirince serin uzar.';
     }
 
+    final mood = doneToday
+        ? MascotMood.happy
+        : (p.streak > 0 && DateTime.now().hour >= 17
+            ? MascotMood.sleepy
+            : MascotMood.happy);
+    final hello = app.name.isEmpty ? 'Hoş geldin!' : 'Hoş geldin, ${app.name}!';
+    final bubble = mood == MascotMood.sleepy
+        ? 'Serin ${p.streak} gün. Bugünkü dersi yapmazsan bu gece biter.'
+        : why;
     return ListView(
-      padding: EdgeInsets.fromLTRB(16, 20, 16, 24),
+      padding: EdgeInsets.fromLTRB(16, 16, 16, 120),
       children: [
+        Row(
+          children: [
+            Expanded(
+                child: Text(trDate(DateTime.now()),
+                    style: T.sans(12.5, color: C.muted))),
+            _Chip(Icons.local_fire_department_outlined, '${p.streak}', toneCrimson),
+            SizedBox(width: 6),
+            _Chip(Icons.star_rounded, trNum(p.xp), toneAmber),
+          ],
+        ),
+        SizedBox(height: 14),
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
+            Transform.translate(
+                offset: Offset(0, 6), child: Mascot(mood: mood, size: 92)),
+            SizedBox(width: 6),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(trDate(DateTime.now()), style: T.sans(12, color: C.muted)),
-                  SizedBox(height: 4),
-                  Text(
-                      app.name.isEmpty ? 'Hoş geldin' : 'Hoş geldin, ${app.name}',
-                      style: T.display(28)),
-                ],
-              ),
-            ),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-              decoration: BoxDecoration(
-                  color: C.crimsonSoft, borderRadius: BorderRadius.circular(999)),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.local_fire_department_outlined,
-                      size: 16, color: C.crimson),
-                  SizedBox(width: 6),
-                  Text('${p.streak} gün',
-                      style: T.mono(12, color: C.crimson, w: FontWeight.w600)),
-                ],
+              child: Container(
+                padding: EdgeInsets.fromLTRB(14, 12, 14, 12),
+                decoration: BoxDecoration(
+                  color: C.paper,
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(18),
+                      topRight: Radius.circular(18),
+                      bottomRight: Radius.circular(18),
+                      bottomLeft: Radius.circular(6)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(hello, style: T.display(20)),
+                    SizedBox(height: 4),
+                    Text(bubble, style: T.sans(13, color: C.sl)),
+                  ],
+                ),
               ),
             ),
           ],
         ),
-        SizedBox(height: 24),
+        SizedBox(height: 18),
         if (app.update != null) ...[
           _UpdateBanner(),
           SizedBox(height: 16),
         ],
         _NextUp(
           title: doneToday ? 'Bugünkü ders tamam' : 'Bugünün dersi',
-          why: why,
+          why: '',
           meta: '$size madde  ·  yaklaşık ${(size * 0.8).round()} dakika',
           button: starting
               ? 'Hazırlanıyor'
@@ -223,8 +241,10 @@ class _AreaRow extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         child: ExcludeSemantics(
           child: Container(
-            padding: EdgeInsets.symmetric(vertical: 12),
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: C.line))),
+            margin: EdgeInsets.only(top: 8),
+            padding: EdgeInsets.fromLTRB(14, 14, 14, 14),
+            decoration: BoxDecoration(
+                color: C.paper, borderRadius: BorderRadius.circular(18)),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -233,7 +253,7 @@ class _AreaRow extends StatelessWidget {
                   height: 36,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                      color: area.tone.soft, borderRadius: BorderRadius.circular(10)),
+                      color: area.tone.soft, borderRadius: BorderRadius.circular(12)),
                   child: Icon(area.icon, size: 20, color: area.tone.color),
                 ),
                 SizedBox(width: 12),
@@ -324,12 +344,11 @@ class _NextUp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(22),
       child: Container(
         decoration: BoxDecoration(
           color: C.paper,
-          border: Border.all(color: C.line),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(22),
         ),
         child: Stack(
           children: [
@@ -347,10 +366,12 @@ class _NextUp extends StatelessWidget {
                       alignment: Alignment.centerLeft, child: Kicker('SIRADAKİ')),
                   SizedBox(height: 10),
                   Text(title, style: T.display(26)),
-                  SizedBox(height: 10),
-                  Text(why, style: T.sans(13.5, color: C.sl)),
-                  SizedBox(height: 10),
-                  Text(meta, style: T.sans(12, color: C.muted)),
+                  if (why.isNotEmpty) ...[
+                    SizedBox(height: 10),
+                    Text(why, style: T.sans(13.5, color: C.sl)),
+                  ],
+                  SizedBox(height: 8),
+                  Text(meta, style: T.sans(13, color: C.sl)),
                   SizedBox(height: 16),
                   PrimaryButton(button, onTap: onStart),
                   Center(
@@ -375,7 +396,7 @@ class _UpdateBanner extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: BoxDecoration(
         color: toneBlue.soft,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -414,4 +435,29 @@ String _note(String notes) {
     if (t.startsWith('ÖNEMLİ')) return t;
   }
   return 'İndirince Android kurulum ekranı açılır. İlerlemen korunur.';
+}
+
+class _Chip extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final Tone tone;
+  const _Chip(this.icon, this.text, this.tone);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 32,
+      padding: EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+          color: tone.soft, borderRadius: BorderRadius.circular(999)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: tone.color),
+          SizedBox(width: 5),
+          Text(text, style: T.mono(12.5, color: tone.color, w: FontWeight.w600)),
+        ],
+      ),
+    );
+  }
 }

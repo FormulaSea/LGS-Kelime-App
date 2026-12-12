@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../main.dart';
+import '../mascot.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -173,16 +174,8 @@ class _Header extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 56,
-                    height: 56,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: C.crimson, borderRadius: BorderRadius.circular(16)),
-                    child: Icon(Icons.system_update_rounded,
-                        color: C.onTone, size: 30),
-                  ),
-                  SizedBox(height: 18),
+                  Mascot(mood: MascotMood.party, size: 96, pop: true),
+                  SizedBox(height: 10),
                   Kicker('YENİ SÜRÜM HAZIR'),
                   SizedBox(height: 10),
                   Text('Söz Kutusu $tag', style: T.display(32)),

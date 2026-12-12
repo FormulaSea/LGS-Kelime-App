@@ -97,6 +97,7 @@ class Shell extends StatelessWidget {
     }
     if (app.update != null && !app.updateSnoozed) return UpdateScreen();
     return Scaffold(
+      extendBody: true,
       body: SafeArea(
         bottom: false,
         child: IndexedStack(
@@ -126,16 +127,30 @@ class _TabBar extends StatelessWidget {
       Icons.menu_book_outlined,
       Icons.bar_chart_rounded
     ];
-    return Container(
-      decoration: BoxDecoration(
-          color: C.bg, border: Border(top: BorderSide(color: C.line))),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 68,
+    // Yüzen hap biçimli menü: üç düğme hapı eşit parçalara bölerek tam doldurur.
+    return SafeArea(
+      top: false,
+      minimum: EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(18, 0, 18, 8),
+        child: Container(
+          height: 64,
+          padding: EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: C.paper,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: C.line),
+            boxShadow: [
+              BoxShadow(
+                  color: Color.fromRGBO(20, 20, 20, C.dark ? 0.4 : 0.12),
+                  blurRadius: 30,
+                  offset: Offset(0, 10)),
+            ],
+          ),
           child: Row(
             children: [
-              for (var i = 0; i < 3; i++)
+              for (var i = 0; i < 3; i++) ...[
+                if (i > 0) SizedBox(width: 4),
                 Expanded(
                   child: Semantics(
                     button: true,
@@ -144,23 +159,37 @@ class _TabBar extends StatelessWidget {
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => onChanged(i),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(icons[i],
-                              size: 22, color: i == index ? C.crimson : C.sl),
-                          SizedBox(height: 4),
-                          ExcludeSemantics(
-                            child: Text(labels[i],
-                                style: T.sans(11.5,
-                                    w: FontWeight.w500,
-                                    color: i == index ? C.crimson : C.sl)),
+                      child: AnimatedContainer(
+                        duration: Duration(milliseconds: 220),
+                        curve: Curves.easeOut,
+                        decoration: BoxDecoration(
+                          color: i == index ? C.crimson : Colors.transparent,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: ExcludeSemantics(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(icons[i],
+                                  size: 20, color: i == index ? C.onTone : C.sl),
+                              SizedBox(width: 7),
+                              Flexible(
+                                child: Text(labels[i],
+                                    maxLines: 1,
+                                    overflow: TextOverflow.fade,
+                                    softWrap: false,
+                                    style: T.sans(13.5,
+                                        w: i == index ? FontWeight.w600 : FontWeight.w500,
+                                        color: i == index ? C.onTone : C.sl)),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
                 ),
+              ],
             ],
           ),
         ),

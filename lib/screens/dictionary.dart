@@ -80,7 +80,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       isScrollControlled: true,
       backgroundColor: C.bg,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(14))),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (_) => _AddSheet(),
     );
     if (added != null && mounted) {
@@ -117,7 +117,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                         padding: EdgeInsets.symmetric(horizontal: 14),
                         decoration: BoxDecoration(
                             color: C.crimsonSoft,
-                            borderRadius: BorderRadius.circular(8)),
+                            borderRadius: BorderRadius.circular(12)),
                         child: Text('Kelime ekle',
                             style: T.sans(13.5,
                                 w: FontWeight.w600, color: C.crimson)),
@@ -162,7 +162,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
         ),
         Expanded(
           child: ListView.builder(
-            padding: EdgeInsets.fromLTRB(16, 4, 16, 24),
+            padding: EdgeInsets.fromLTRB(16, 4, 16, 120),
             itemCount: list.length,
             itemBuilder: (context, i) {
               final it = list[i];

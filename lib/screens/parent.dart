@@ -207,7 +207,7 @@ class _ParentScreenState extends State<ParentScreen> {
     final ed = app.examDate;
 
     return ListView(
-      padding: EdgeInsets.fromLTRB(16, 20, 16, 24),
+      padding: EdgeInsets.fromLTRB(16, 20, 16, 120),
       children: [
         Text('Veli raporu', style: T.display(28)),
         SizedBox(height: 6),

@@ -122,7 +122,9 @@ class C {
   /// Önizleme için: verilen vurgu renginin o anki temadaki tonu.
   static Color accentColor(String name) => tone(name).color;
 
-  static Color get bg => _p.bg;
+  /// Açık temada zemin, vurgu renginin çok açık bir tonuna çekilir; kartlar beyaz kalır.
+  static Color get bg =>
+      _p.dark ? _p.bg : Color.lerp(_p.bg, tone(_accent).soft, 0.4)!;
   static Color get surface2 => _p.surface2;
   static Color get paper => _p.paper;
   static Color get line => _p.line;
@@ -259,13 +261,13 @@ ThemeData buildTheme() {
       fillColor: C.paper,
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: C.line2)),
       enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: C.line2)),
       focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: C.crimson, width: 2)),
     ),
   );
